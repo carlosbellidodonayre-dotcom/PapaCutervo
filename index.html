@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPA CUTERVO - Del campo al comprador, sin intermediarios</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            campo: {
+              DEFAULT: '#1B5E20',
+              dark: '#113D14',
+              light: '#2E7D32',
+              soft: '#E8F5E9'
+            },
+            dorado: {
+              DEFAULT: '#F9A825',
+              dark: '#D98A0B',
+              light: '#FFF8E1'
+            },
+            tierra: {
+              DEFAULT: '#6D4C41',
+              light: '#8D6E63'
+            },
+            crema: {
+              DEFAULT: '#FAF8F2',
+              card: '#FFFFFF',
+              border: '#E6DFD1'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para experiencia móvil óptima y animaciones suaves */
+    body {
+      background-color: #EAE4D7;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Marco móvil centrado en pantallas grandes y pantalla completa en móviles */
+    .app-shell {
+      background-color: #FAF8F2;
+      min-height: 100vh;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(27, 94, 32, 0.15);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border-radius: 32px;
+        border: 6px solid #1B5E20;
+        overflow: hidden;
+      }
+    }
+
+    /* Animación de ondas para grabación de voz */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    .mic-recording::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      background-color: #DC2626;
+      animation: pulse-ring 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      z-index: 0;
+    }
+
+    /* Ocultar barras de desplazamiento horizontales manteniendo fluidez */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Transiciones entre pantallas */
+    .screen-view {
+      display: none;
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    .screen-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-stone-900 antialiased selection:bg-dorado selection:text-stone-900">
+
+  <!-- CONTENEDOR PRINCIPAL TIPO APP MÓVIL -->
+  <div class="app-shell">
+
+    <!-- BARRA SUPERIOR COMPACTA (SOLO VISIBLE FUERA DE HOME O COMO CONTEXTO RÁPIDO) -->
+    <header id="topHeader" class="bg-campo text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('home')">
+        <!-- Miniatura del logo Papa Cutervo -->
+        <div class="w-9 h-9 rounded-full bg-dorado flex items-center justify-center border-2 border-white shrink-0">
+          <svg viewBox="0 0 64 64" class="w-7 h-7">
+            <!-- Sombrero Cutervo -->
+            <ellipse cx="32" cy="20" rx="22" ry="5" fill="#795548" stroke="#3E2723" stroke-width="2"/>
+            <path d="M19 20 L22 9 Q32 6 42 9 L45 20 Z" fill="#8D6E63" stroke="#3E2723" stroke-width="2"/>
+            <rect x="21" y="16" width="22" height="3" fill="#F9A825"/>
+            <!-- Cuerpo Papa -->
+            <ellipse cx="32" cy="39" rx="16" ry="19" fill="#D4A359" stroke="#5D4037" stroke-width="2.5"/>
+            <!-- Ojos y sonrisa -->
+            <circle cx="27" cy="35" r="2.2" fill="#212121"/>
+            <circle cx="37" cy="35" r="2.2" fill="#212121"/>
+            <path d="M26 42 Q32 48 38 42" fill="none" stroke="#212121" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-black text-base tracking-tight leading-none">PAPA CUTERVO</h1>
+          <p class="text-[11px] text-emerald-100 font-medium leading-tight">Del campo al comprador</p>
+        </div>
+      </div>
+
+      <button onclick="navigateTo('voice')" class="bg-dorado hover:bg-dorado-dark text-stone-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
+        <i class="fa-solid fa-microphone"></i>
+        <span>Vender</span>
+      </button>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+    <main class="flex-1 overflow-y-auto px-4 pt-4 pb-24 space-y-5">
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 1: INICIO (HOME)                                 -->
+      <!-- ========================================================= -->
+      <section id="screen-home" class="screen-view active space-y-5">
+
+        <!-- Tarjeta Hero con Logo SVG de Papa Cutervo -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-crema-border shadow-sm text-center relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-campo via-dorado to-campo"></div>
+
+          <!-- Ilustración SVG de la Papa sonriendo con sombrero de Cutervo y celular -->
+          <div class="w-40 h-40 mx-auto my-1 relative">
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-md" aria-label="Logo Papa Cutervo: papa sonriendo con sombrero típico y celular">
+              <!-- Resplandor suave de fondo -->
+              <circle cx="110" cy="118" r="86" fill="#E8F5E9" />
+              <circle cx="110" cy="118" r="72" fill="#FFF8E1" />
+
+              <!-- Brazo izquierdo sosteniendo celular -->
+              <path d="M58 132 Q34 128 38 106" fill="none" stroke="#5D4037" stroke-width="8" stroke-linecap="round"/>
+              <!-- Celular inteligente -->
+              <g transform="translate(22, 74) rotate(-8)">
+                <rect x="0" y="0" width="32" height="54" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <rect x="3" y="5" width="26" height="42" rx="3" fill="#2E7D32"/>
+                <!-- Ícono WhatsApp / Venta en pantalla -->
+                <circle cx="16" cy="22" r="7" fill="#F9A825"/>
+                <path d="M12 22 L15 25 L21 19" fill="none" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="8" y="34" width="16" height="3" rx="1.5" fill="#FFFFFF"/>
+                <rect x="10" y="40" width="12" height="3" rx="1.5" fill="#A5D6A7"/>
+              </g>
+
+              <!-- Brazo derecho saludando -->
+              <path d="M162 130 Q186 120 182 98" fill="none" stroke="#5D4037" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="182" cy="96" r="6" fill="#D4A359" stroke="#5D4037" stroke-width="2.5"/>
+
+              <!-- Piernas y ojotas/botas de campo -->
+              <path d="M92 182 L92 200" stroke="#5D4037" stroke-width="8" stroke-linecap="round"/>
+              <ellipse cx="87" cy="202" rx="11" ry="5" fill="#3E2723"/>
+              <path d="M128 182 L128 200" stroke="#5D4037" stroke-width="8" stroke-linecap="round"/>
+              <ellipse cx="133" cy="202" rx="11" ry="5" fill="#3E2723"/>
+
+              <!-- Cuerpo principal de la Papa -->
+              <path d="M110 56 C148 56, 166 88, 162 132 C158 172, 138 188, 110 188 C82 188, 62 172, 58 132 C54 88, 72 56, 110 56 Z"
+                    fill="#D9A75A" stroke="#5D4037" stroke-width="4"/>
+              <!-- Sombra lateral de volumen -->
+              <path d="M138 66 C156 84, 160 120, 152 154 C146 174, 132 182, 118 184 C138 172, 146 140, 144 104 C143 86, 140 74, 138 66 Z"
+                    fill="#C28E42" opacity="0.55"/>
+
+              <!-- Ojitos naturales de la papa -->
+              <ellipse cx="76" cy="110" rx="3" ry="2" fill="#8D6E63"/>
+              <ellipse cx="144" cy="114" rx="3" ry="2" fill="#8D6E63"/>
+              <ellipse cx="82" cy="158" rx="3.5" ry="2" fill="#8D6E63"/>
+              <ellipse cx="136" cy="162" rx="3" ry="2" fill="#8D6E63"/>
+
+              <!-- Sombrero típico de Cutervo -->
+              <!-- Ala del sombrero -->
+              <ellipse cx="110" cy="62" rx="68" ry="15" fill="#8D6E63" stroke="#3E2723" stroke-width="3.5"/>
+              <ellipse cx="110" cy="60" rx="64" ry="11" fill="#A1887F"/>
+              <!-- Copa del sombrero -->
+              <path d="M68 60 L77 24 Q110 14 143 24 L152 60 Z" fill="#8D6E63" stroke="#3E2723" stroke-width="3.5"/>
+              <!-- Cinta tejida típica cajamarquina -->
+              <path d="M71 49 Q110 55 149 49 L151 57 Q110 63 69 57 Z" fill="#1B5E20"/>
+              <path d="M75 53 L83 51 L91 54 L99 51 L107 54 L115 51 L123 54 L131 51 L139 54 L145 52"
+                    fill="none" stroke="#F9A825" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Rostro feliz -->
+              <!-- Cejas -->
+              <path d="M84 92 Q92 87 100 92" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+              <path d="M120 92 Q128 87 136 92" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+              <!-- Ojos brillantes -->
+              <circle cx="92" cy="105" r="7" fill="#212121"/>
+              <circle cx="94" cy="103" r="2.5" fill="#FFFFFF"/>
+              <circle cx="128" cy="105" r="7" fill="#212121"/>
+              <circle cx="130" cy="103" r="2.5" fill="#FFFFFF"/>
+              <!-- Mejillas -->
+              <ellipse cx="80" cy="118" rx="7" ry="4" fill="#E57373" opacity="0.45"/>
+              <ellipse cx="140" cy="118" rx="7" ry="4" fill="#E57373" opacity="0.45"/>
+              <!-- Gran sonrisa -->
+              <path d="M88 122 Q110 146 132 122 Z" fill="#FFFFFF" stroke="#3E2723" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M95 131 Q110 141 125 131" fill="#E57373"/>
+            </svg>
+          </div>
+
+          <span class="inline-block bg-campo-soft text-campo font-extrabold text-xs px-3 py-1 rounded-full tracking-wide uppercase mb-1">
+            Agricultura Familiar • Cutervo
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-campo tracking-tight">PAPA CUTERVO</h2>
+          <p class="text-stone-700 font-semibold text-sm sm:text-base mt-1 leading-snug">
+            Tu cosecha, mejores decisiones.<br/>
+            <span class="text-tierra font-bold">“Del campo al comprador, sin intermediarios”</span>
+          </p>
+        </div>
+
+        <!-- DOS BOTONES GRANDES Y CLAROS DE ACCIÓN PRINCIPAL -->
+        <div class="space-y-3.5">
+          <!-- Botón 1: Dicta tu cosecha -->
+          <button onclick="navigateTo('voice')"
+                  class="w-full bg-campo hover:bg-campo-dark active:scale-[0.99] transition-all text-white rounded-2xl p-4 sm:p-5 shadow-lg border-b-4 border-campo-dark flex items-center gap-4 text-left">
+            <div class="w-14 h-14 rounded-2xl bg-dorado text-stone-950 flex items-center justify-center text-2xl shrink-0 shadow-inner">
+              <i class="fa-solid fa-microphone"></i>
+            </div>
+            <div class="flex-1">
+              <span class="block text-lg sm:text-xl font-extrabold leading-tight">Dicta tu cosecha</span>
+              <span class="block text-xs sm:text-sm text-emerald-100 mt-0.5">Habla o llena fácil para valorar tu papa con IA</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-dorado text-xl"></i>
+          </button>
+
+          <!-- Botón 2: Ingresar al Catálogo -->
+          <button onclick="navigateTo('catalog')"
+                  class="w-full bg-dorado hover:bg-dorado-dark active:scale-[0.99] transition-all text-stone-950 rounded-2xl p-4 sm:p-5 shadow-md border-b-4 border-amber-700 flex items-center gap-4 text-left">
+            <div class="w-14 h-14 rounded-2xl bg-campo text-white flex items-center justify-center text-2xl shrink-0 shadow-inner">
+              <i class="fa-solid fa-store"></i>
+            </div>
+            <div class="flex-1">
+              <span class="block text-lg sm:text-xl font-extrabold leading-tight">Ingresar al Catálogo</span>
+              <span class="block text-xs sm:text-sm text-stone-800 font-medium mt-0.5">Ver precios del día y contactar compradores</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-campo text-xl"></i>
+          </button>
+        </div>
+
+        <!-- RESUMEN RÁPIDO DE PRECIOS DEL DÍA Y BENEFICIO -->
+        <div class="bg-white rounded-2xl p-4 border border-crema-border shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-sm text-campo uppercase tracking-wide flex items-center gap-2">
+              <i class="fa-solid fa-chart-line text-dorado"></i>
+              Precios Justos Hoy en Cutervo
+            </h3>
+            <button onclick="navigateTo('catalog')" class="text-xs font-bold text-campo underline">Ver todo</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-crema rounded-xl p-2.5 border border-crema-border">
+              <p class="text-[11px] font-bold text-stone-600">Canchán</p>
+              <p class="text-base font-black text-campo mt-0.5">S/ 120<span class="text-[10px] font-semibold">/saco</span></p>
+            </div>
+            <div class="bg-crema rounded-xl p-2.5 border border-crema-border">
+              <p class="text-[11px] font-bold text-stone-600">Yungay</p>
+              <p class="text-base font-black text-campo mt-0.5">S/ 110<span class="text-[10px] font-semibold">/saco</span></p>
+            </div>
+            <div class="bg-crema rounded-xl p-2.5 border border-crema-border">
+              <p class="text-[11px] font-bold text-stone-600">Amarilla</p>
+              <p class="text-base font-black text-campo mt-0.5">S/ 160<span class="text-[10px] font-semibold">/saco</span></p>
+            </div>
+          </div>
+          <div class="mt-3 bg-campo-soft rounded-xl p-2.5 flex items-center gap-2.5 text-xs text-campo-dark font-semibold">
+            <i class="fa-solid fa-shield-halved text-campo text-base"></i>
+            <span>Evita perder hasta <strong>40%</strong> de tus ingresos vendiendo directo sin intermediarios.</span>
+          </div>
+        </div>
+
+        <!-- Accesos secundarios rápidos -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="navigateTo('pests')" class="bg-white p-3 rounded-2xl border-2 border-dorado/70 shadow-sm flex items-center gap-2.5 text-left hover:border-dorado transition relative overflow-hidden">
+            <span class="absolute top-0 right-0 bg-dorado text-stone-950 text-[9px] font-black px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">PRO</span>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <p class="font-extrabold text-xs text-stone-900 leading-tight">Detector Plagas</p>
+              <p class="text-[10px] font-bold text-amber-800">Servicio Premium</p>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('tracking')" class="bg-white p-3 rounded-2xl border-2 border-dorado/70 shadow-sm flex items-center gap-2.5 text-left hover:border-dorado transition relative overflow-hidden">
+            <span class="absolute top-0 right-0 bg-dorado text-stone-950 text-[9px] font-black px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">PRO</span>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <div>
+              <p class="font-extrabold text-xs text-stone-900 leading-tight">Ruta de Envíos</p>
+              <p class="text-[10px] font-bold text-amber-800">Rastreo GPS PRO</p>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('calculator')" class="bg-white p-3 rounded-2xl border border-crema-border shadow-sm flex items-center gap-2.5 text-left hover:border-campo transition">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <div>
+              <p class="font-extrabold text-xs text-stone-900 leading-tight">Ganancia Neta</p>
+              <p class="text-[10px] text-stone-500">Calcula con flete</p>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('contacts')" class="bg-white p-3 rounded-2xl border border-crema-border shadow-sm flex items-center gap-2.5 text-left hover:border-campo transition">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-address-book"></i>
+            </div>
+            <div>
+              <p class="font-extrabold text-xs text-stone-900 leading-tight">Contactos</p>
+              <p class="text-[10px] text-stone-500">Transporte y compradores</p>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('records')" class="col-span-2 bg-white p-3 rounded-2xl border border-crema-border shadow-sm flex items-center justify-between text-left hover:border-campo transition">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-campo flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-clipboard-list"></i>
+              </div>
+              <div>
+                <p class="font-extrabold text-xs text-stone-900 leading-tight">Mis Registros</p>
+                <p class="text-[10px] text-stone-500">Gestiona cosechas y contactos guardados</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-stone-400 text-xs pr-1"></i>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 2: REGISTRO POR VOZ Y FORMULARIO SIMPLE          -->
+      <!-- ========================================================= -->
+      <section id="screen-voice" class="screen-view space-y-5">
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('home')" class="w-10 h-10 rounded-xl bg-white border border-crema-border flex items-center justify-center text-campo font-bold shadow-xs">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div>
+            <h2 class="text-xl font-black text-campo">Dicta tu Cosecha</h2>
+            <p class="text-xs font-semibold text-stone-600">Paso 1: Cuéntanos qué vendes hoy</p>
+          </div>
+        </div>
+
+        <!-- Panel de Grabación por Voz -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-crema-border shadow-sm text-center space-y-4">
+          <p class="text-base font-extrabold text-stone-800">¿Qué vendes hoy?</p>
+
+          <!-- Botón central grande de Micrófono -->
+          <div class="relative inline-flex items-center justify-center my-2">
+            <button id="btnRecordVoice" onclick="toggleVoiceRecording()"
+                    class="relative z-10 w-24 h-24 rounded-full bg-campo hover:bg-campo-dark text-white flex flex-col items-center justify-center shadow-xl border-4 border-dorado transition-transform active:scale-95">
+              <i class="fa-solid fa-microphone text-3xl"></i>
+              <span id="micLabel" class="text-[11px] font-extrabold uppercase mt-1 tracking-wider">Hablar</span>
+            </button>
+          </div>
+
+          <!-- Estado y transcripción de voz -->
+          <div id="voiceStatusBox" class="bg-crema rounded-2xl p-3 border border-crema-border min-h-[54px] flex items-center justify-center text-sm font-bold text-stone-600">
+            Presiona el micrófono y di: “Tengo 10 sacos de papa amarilla”
+          </div>
+
+          <!-- Entrada rápida por texto/dictado directo (útil si el navegador bloquea el micrófono) -->
+          <div class="flex gap-2">
+            <input id="manualDictationInput" type="text" placeholder="O escribe aquí tu dictado (ej. veinte sacos de papa yungay)"
+                   onkeydown="if(event.key==='Enter'){ event.preventDefault(); applyManualDictation(); }"
+                   class="flex-1 px-3 py-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold text-stone-800 focus:border-campo outline-none" />
+            <button type="button" onclick="applyManualDictation()"
+                    class="bg-campo text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shrink-0">
+              Aplicar
+            </button>
+          </div>
+
+          <!-- Botones de simulación rápida con 1 toque (ideal para pruebas o sin micrófono) -->
+          <div class="pt-1">
+            <p class="text-[11px] font-bold text-stone-500 uppercase mb-2">O prueba un dictado rápido con 1 toque:</p>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <button type="button" onclick="simulateVoicePhrase('Tengo 10 sacos de papa amarilla')"
+                      class="text-xs bg-dorado-light hover:bg-dorado/30 text-stone-900 font-bold px-3 py-2 rounded-xl border border-amber-300 transition">
+                🎙️ “Tengo 10 sacos de papa amarilla”
+              </button>
+              <button type="button" onclick="simulateVoicePhrase('Tengo 15 quintales de papa canchán')"
+                      class="text-xs bg-campo-soft hover:bg-emerald-100 text-campo-dark font-bold px-3 py-2 rounded-xl border border-emerald-300 transition">
+                🎙️ “Tengo 15 quintales de papa canchán”
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario Simple de Cosecha + Foto para IA -->
+        <form id="harvestForm" onsubmit="handleAnalyzeHarvest(event)" class="bg-white rounded-3xl p-5 border-2 border-crema-border shadow-sm space-y-4">
+          <h3 class="font-extrabold text-base text-campo flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square text-dorado"></i>
+            Verifica o completa tus datos
+          </h3>
+
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Variedad de Papa</label>
+            <select id="inputVariety" class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-base focus:border-campo outline-none">
+              <option value="Papa Amarilla">Papa Amarilla (S/ 160 saco / S/ 80 quintal)</option>
+              <option value="Papa Canchán">Papa Canchán (S/ 120 saco / S/ 60 quintal)</option>
+              <option value="Papa Yungay">Papa Yungay (S/ 110 saco / S/ 55 quintal)</option>
+              <option value="Papa Única">Papa Única (S/ 95 saco / S/ 47.50 quintal)</option>
+              <option value="Papa Blanca">Papa Blanca (S/ 120 saco / S/ 60 quintal)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Cantidad</label>
+              <input id="inputQuantity" type="number" min="1" step="any" value="10" required
+                     class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-extrabold text-stone-900 text-lg focus:border-campo outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Unidad de Venta</label>
+              <select id="inputUnit" onchange="syncSuggestedCustomPrice()" class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-base focus:border-campo outline-none">
+                <option value="sacos">Sacos (100 kg)</option>
+                <option value="quintales">Quintales (50 kg)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Opción personalizada de precio de venta -->
+          <div class="bg-dorado-light/70 rounded-2xl p-3.5 border border-dorado/60 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="inputCustomPrice" class="block text-xs font-extrabold text-amber-950 uppercase">
+                <i class="fa-solid fa-tag text-campo mr-1"></i> Tu Precio de Venta (S/)
+              </label>
+              <button type="button" onclick="syncSuggestedCustomPrice(true)" class="text-[11px] font-extrabold text-campo underline">
+                Usar sugerido
+              </button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-black text-campo text-base">S/</span>
+              <input id="inputCustomPrice" type="number" min="1" step="0.50" value="160.00" required
+                     class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border-2 border-dorado font-black text-stone-900 text-lg focus:border-campo outline-none" />
+            </div>
+            <p id="customPriceHint" class="text-[11px] font-semibold text-stone-600">
+              Precio referencial en Cutervo: S/ 160.00 por saco (100 kg). Puedes ajustarlo libremente.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Comunidad / Distrito</label>
+              <select id="inputLocation" class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-sm focus:border-campo outline-none">
+                <option value="Cutervo Centro">Cutervo Centro</option>
+                <option value="Sócota - Cutervo">Sócota</option>
+                <option value="San Andrés de Cutervo">San Andrés de Cutervo</option>
+                <option value="Santo Tomás - Cutervo">Santo Tomás</option>
+                <option value="Querocotillo - Cutervo">Querocotillo</option>
+                <option value="Callayuc - Cutervo">Callayuc</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Nombre del Agricultor</label>
+              <input id="inputFarmer" type="text" value="Don Lucho - Chacra El Mirador" required
+                     class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-sm focus:border-campo outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Celular WhatsApp (9 dígitos)</label>
+            <input id="inputPhone" type="tel" value="976123456" maxlength="9" required
+                   class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-extrabold text-stone-900 text-base focus:border-campo outline-none" />
+          </div>
+
+          <!-- Carga de foto de cosecha para análisis IA -->
+          <div class="bg-crema rounded-2xl p-3.5 border-2 border-dashed border-campo/40">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex-1">
+                <p class="text-xs font-extrabold text-campo uppercase">Foto de la cosecha (Opcional)</p>
+                <p class="text-[11px] text-stone-600 mt-0.5">La IA evalúa la calidad y sugiere tu precio justo.</p>
+                <label class="mt-2 inline-flex items-center gap-2 bg-white border border-campo text-campo font-extrabold text-xs px-3 py-2 rounded-xl cursor-pointer shadow-xs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Tomar / Subir Foto</span>
+                  <input id="inputPhoto" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+                </label>
+              </div>
+              <div id="photoPreviewContainer" class="w-20 h-20 rounded-xl bg-white border border-crema-border overflow-hidden flex items-center justify-center shrink-0">
+                <!-- Vista previa SVG por defecto -->
+              </div>
+            </div>
+          </div>
+
+          <button type="submit"
+                  class="w-full bg-campo hover:bg-campo-dark text-white font-black text-lg py-4 rounded-2xl shadow-lg border-b-4 border-campo-dark flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <i class="fa-solid fa-wand-magic-sparkles text-dorado"></i>
+            <span>Evaluar con IA y Siguiente</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 3: RESULTADO IA (EVALUACIÓN Y PRECIO SUGERIDO)   -->
+      <!-- ========================================================= -->
+      <section id="screen-ai-result" class="screen-view space-y-5">
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('voice')" class="w-10 h-10 rounded-xl bg-white border border-crema-border flex items-center justify-center text-campo font-bold">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div>
+            <h2 class="text-xl font-black text-campo">Resultado IA</h2>
+            <p class="text-xs font-semibold text-stone-600">Paso 2: Calidad verificada y precio justo</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border-2 border-campo shadow-md space-y-4">
+          <!-- Encabezado de Variedad y Foto -->
+          <div class="flex items-center gap-3.5 pb-3 border-b border-crema-border">
+            <div id="aiResultImage" class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-dorado shrink-0 bg-crema"></div>
+            <div>
+              <span class="text-[11px] font-extrabold bg-dorado-light text-amber-900 px-2.5 py-0.5 rounded-full uppercase">Análisis Completado</span>
+              <h3 id="aiResultVariety" class="text-xl font-black text-stone-900 mt-1">Papa Amarilla</h3>
+              <p id="aiResultQtyLoc" class="text-xs font-bold text-stone-600">10 sacos • Cutervo Centro</p>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Calidad -->
+          <div class="bg-campo-soft rounded-2xl p-4 flex items-center justify-between border border-campo/20">
+            <div>
+              <p class="text-xs font-extrabold text-campo uppercase">Calidad detectada por IA</p>
+              <p class="text-2xl font-black text-campo-dark mt-0.5">Buena / Primera</p>
+              <p class="text-xs text-stone-700 font-medium mt-0.5">Tubérculo sano, uniforme y apto para mercado directo</p>
+            </div>
+          <!-- Tarjeta de Precio Sugerido y Personalizable -->
+          <div class="bg-dorado-light rounded-2xl p-4 border-2 border-dorado space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-amber-950 uppercase flex items-center gap-1.5">
+                <i class="fa-solid fa-star text-dorado-dark"></i> Tu Precio de Venta
+              </span>
+              <span id="aiReferenceBadge" class="text-[11px] font-bold text-campo bg-white px-2 py-0.5 rounded-full border border-dorado/50">Sugerido: S/ 160.00</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-end pt-1">
+              <div>
+                <label for="aiEditableUnitPrice" class="block text-[11px] text-stone-700 font-bold mb-1">Precio unitario (editable)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 font-black text-campo text-sm">S/</span>
+                  <input id="aiEditableUnitPrice" type="number" min="1" step="0.50" oninput="updateAIResultTotals()"
+                         class="w-full pl-8 pr-2 py-2 rounded-xl bg-white border-2 border-campo font-black text-lg text-campo outline-none" />
+                </div>
+                <span id="aiUnitSingularLabel" class="text-[10px] font-bold text-stone-600 block mt-0.5">por saco (100 kg)</span>
+              </div>
+              <div class="text-right pb-1">
+                <p class="text-xs text-stone-600 font-semibold">Valor total lote</p>
+                <p id="aiSuggestedTotal" class="text-2xl font-black text-stone-900">S/ 800.00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparativa vs Intermediario -->
+          <div class="bg-stone-100 rounded-2xl p-3.5 text-xs space-y-1.5">
+            <div class="flex justify-between font-semibold text-stone-600">
+              <span>Pago típico de intermediario (-40%):</span>
+              <span id="aiMiddlemanTotal" class="line-through text-red-600 font-bold">S/ 480.00</span>
+            </div>
+            <div class="flex justify-between font-extrabold text-campo text-sm">
+              <span>Ahorro extra para tu familia:</span>
+              <span id="aiExtraGain">+ S/ 320.00</span>
+            </div>
+          </div>
+
+          <!-- Botón Publicar en Catálogo -->
+          <button onclick="publishAnalyzedHarvest()"
+                  class="w-full bg-campo hover:bg-campo-dark text-white font-black text-lg py-4 rounded-2xl shadow-lg border-b-4 border-campo-dark flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <i class="fa-solid fa-bullhorn text-dorado"></i>
+            <span>Publicar en el Catálogo</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 4: CATÁLOGO DE COSECHAS Y CONTACTO DIRECTO       -->
+      <!-- ========================================================= -->
+      <section id="screen-catalog" class="screen-view space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-campo">Catálogo Cutervo</h2>
+            <p class="text-xs font-semibold text-stone-600">Compra directo al productor sin intermediarios</p>
+          </div>
+          <button onclick="navigateTo('voice')" class="bg-campo text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> Publicar
+          </button>
+        </div>
+
+        <!-- Filtros por variedad -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterCatalog('Todas')" class="cat-filter-btn bg-campo text-white font-extrabold text-xs px-3.5 py-2 rounded-full shrink-0">Todas</button>
+          <button onclick="filterCatalog('Papa Amarilla')" class="cat-filter-btn bg-white text-stone-700 border border-crema-border font-bold text-xs px-3.5 py-2 rounded-full shrink-0">Amarilla</button>
+          <button onclick="filterCatalog('Papa Canchán')" class="cat-filter-btn bg-white text-stone-700 border border-crema-border font-bold text-xs px-3.5 py-2 rounded-full shrink-0">Canchán</button>
+          <button onclick="filterCatalog('Papa Yungay')" class="cat-filter-btn bg-white text-stone-700 border border-crema-border font-bold text-xs px-3.5 py-2 rounded-full shrink-0">Yungay</button>
+          <button onclick="filterCatalog('Papa Única')" class="cat-filter-btn bg-white text-stone-700 border border-crema-border font-bold text-xs px-3.5 py-2 rounded-full shrink-0">Única</button>
+        </div>
+
+        <!-- Lista de tarjetas del catálogo -->
+        <div id="catalogList" class="space-y-4">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 5: CALCULADORA DE GANANCIA NETA Y VOZ            -->
+      <!-- ========================================================= -->
+      <section id="screen-calculator" class="screen-view space-y-5">
+        <div>
+          <h2 class="text-2xl font-black text-campo">Calculadora de Ganancia</h2>
+          <p class="text-xs font-semibold text-stone-600">Descuenta tu flete y escucha tu ganancia neta</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border-2 border-crema-border shadow-sm space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Variedad de Papa</label>
+            <select id="calcVariety" onchange="syncCalcUnitPrice()" class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-sm focus:border-campo outline-none">
+              <option value="Papa Amarilla">Papa Amarilla</option>
+              <option value="Papa Canchán">Papa Canchán</option>
+              <option value="Papa Yungay">Papa Yungay</option>
+              <option value="Papa Única">Papa Única</option>
+              <option value="Papa Blanca">Papa Blanca</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Cantidad</label>
+              <input id="calcQty" type="number" min="1" value="10" oninput="calculateNetProfit()"
+                     class="w-full p-3 rounded-xl bg-crema border-2 border-crema-border font-extrabold text-stone-900 text-base outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Presentación</label>
+              <select id="calcUnit" onchange="syncCalcUnitPrice()" class="w-full p-3 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-sm outline-none">
+                <option value="sacos">Sacos (100 kg)</option>
+                <option value="quintales">Quintales (50 kg)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Precio Venta (S/)</label>
+              <input id="calcPrice" type="number" min="1" step="0.50" value="160.00" oninput="calculateNetProfit()"
+                     class="w-full p-3 rounded-xl bg-crema border-2 border-crema-border font-extrabold text-campo text-base outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Flete Total (S/)</label>
+              <input id="calcTransport" type="number" min="0" step="1" value="60" oninput="calculateNetProfit()"
+                     class="w-full p-3 rounded-xl bg-crema border-2 border-crema-border font-extrabold text-red-700 text-base outline-none" />
+            </div>
+          </div>
+
+          <!-- Resultado Neto -->
+          <div class="bg-campo text-white rounded-2xl p-4 space-y-2 shadow-md">
+            <div class="flex justify-between text-xs text-emerald-100 font-semibold">
+              <span>Ingreso Bruto Total:</span>
+              <span id="calcGrossDisplay">S/ 1,600.00</span>
+            </div>
+            <div class="flex justify-between text-xs text-amber-200 font-semibold">
+              <span>Descuento Transporte:</span>
+              <span id="calcTransportDisplay">- S/ 60.00</span>
+            </div>
+            <div class="border-t border-emerald-700 pt-2 flex items-center justify-between">
+              <span class="text-sm font-extrabold uppercase">Ganancia Neta:</span>
+              <span id="calcNetDisplay" class="text-2xl font-black text-dorado">S/ 1,540.00</span>
+            </div>
+            <p id="calcVsMiddlemanDisplay" class="text-[11px] text-emerald-100 font-semibold pt-1">
+              Ganas +S/ 640.00 más que vendiendo a intermediarios.
+            </p>
+          </div>
+
+          <!-- Botón Asistente de Voz -->
+          <button type="button" onclick="speakCalculationResult()"
+                  class="w-full bg-dorado hover:bg-dorado-dark text-stone-950 font-black text-base py-3.5 rounded-2xl shadow border-b-4 border-amber-700 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <i class="fa-solid fa-volume-high text-lg"></i>
+            <span>Escuchar Resultado por Voz</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 6: MIS REGISTROS (COSECHAS Y CONTACTOS)          -->
+      <!-- ========================================================= -->
+      <section id="screen-records" class="screen-view space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-campo">Mis Registros</h2>
+            <p class="text-xs font-semibold text-stone-600">Gestiona tus cosechas y contactos guardados</p>
+          </div>
+          <button onclick="navigateTo('voice')" class="bg-campo text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-microphone"></i> Nueva
+          </button>
+        </div>
+
+        <!-- Sub-sección 1: Mis Cosechas -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-black text-campo uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-seedling text-dorado-dark"></i> Cosechas Publicadas
+          </h3>
+          <div id="myRecordsList" class="space-y-3.5">
+            <!-- Se renderiza dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Sub-sección 2: Contactos Registrados (Editar / Servicio Realizado / Eliminar) -->
+        <div class="space-y-3 pt-2 border-t border-crema-border">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black text-campo uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-address-book text-sky-700"></i> Contactos Registrados
+            </h3>
+            <button onclick="openAddContactModal()" class="text-xs font-extrabold text-campo underline">
+              + Agregar contacto
+            </button>
+          </div>
+          <div id="myRegisteredContactsList" class="space-y-3">
+            <!-- Se renderiza dinámicamente -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 7: CONTACTOS (TRANSPORTE Y COMPRADORES LOCALES)  -->
+      <!-- ========================================================= -->
+      <section id="screen-contacts" class="screen-view space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-campo">Contactos</h2>
+            <p class="text-xs font-semibold text-stone-600">Transportistas y compradores directos en Cutervo</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="navigateTo('tracking')" class="bg-stone-900 text-dorado font-black text-xs px-3 py-2.5 rounded-xl shadow flex items-center gap-1 border border-dorado">
+              <i class="fa-solid fa-route"></i> Ruta PRO
+            </button>
+            <button onclick="openAddContactModal()" class="bg-dorado hover:bg-dorado-dark text-stone-950 font-extrabold text-xs px-3 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-user-plus"></i> Agregar
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros por tipo de contacto -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterContacts('Todos')" class="contact-filter-btn bg-campo text-white font-extrabold text-xs px-3.5 py-2 rounded-full shrink-0">Todos</button>
+          <button onclick="filterContacts('Transporte')" class="contact-filter-btn bg-white text-stone-700 border border-crema-border font-bold text-xs px-3.5 py-2 rounded-full shrink-0">🚛 Transporte / Flete</button>
+          <button onclick="filterContacts('Comprador')" class="contact-filter-btn bg-white text-stone-700 border border-crema-border font-bold text-xs px-3.5 py-2 rounded-full shrink-0">🏪 Comprador Directo</button>
+        </div>
+
+        <!-- Lista dinámica de contactos -->
+        <div id="shippingContactsList" class="space-y-3.5">
+          <!-- Se renderiza dinámicamente -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 8: DETECTOR DE PLAGAS ANTES DE LA COSECHA (IA)   -->
+      <!-- ========================================================= -->
+      <section id="screen-pests" class="screen-view space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateTo('home')" class="w-10 h-10 rounded-xl bg-white border border-crema-border flex items-center justify-center text-campo font-bold shadow-xs">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="text-xl font-black text-campo">Detector de Plagas IA</h2>
+                <span class="bg-dorado text-stone-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">PRO</span>
+              </div>
+              <p class="text-xs font-semibold text-stone-600">Servicio Premium • Protege el valor de tu cosecha</p>
+            </div>
+          </div>
+          <span id="premiumStatusPill" class="bg-amber-100 text-amber-900 text-[10px] font-black px-2.5 py-1 rounded-full border border-amber-300 shrink-0">
+            <i class="fa-solid fa-lock mr-1"></i> Plan Pago
+          </span>
+        </div>
+
+        <!-- Tarjeta de Suscripción / Desbloqueo Premium -->
+        <div id="pestPremiumPaywall" class="bg-gradient-to-br from-stone-900 via-stone-800 to-campo-dark text-white rounded-3xl p-5 border-2 border-dorado shadow-xl space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1 bg-dorado text-stone-950 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
+                <i class="fa-solid fa-crown"></i> PAPA CUTERVO PRO
+              </span>
+              <h3 class="text-lg font-black mt-1.5 leading-snug">Diagnóstico IA Antes de Cosechar</h3>
+              <p class="text-xs text-stone-200 mt-1">Evita pérdidas por Rancha, Gorgojo de los Andes y Polilla antes de sacar tu papa al mercado.</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-2.5 text-center border border-dorado/50 shrink-0">
+              <span class="block text-[10px] uppercase text-dorado font-bold">Campaña</span>
+              <span class="block text-xl font-black text-white">S/ 9.90</span>
+              <span class="block text-[9px] text-stone-300">pago único</span>
+            </div>
+          </div>
+
+          <ul class="space-y-1.5 text-xs text-emerald-100 font-medium bg-black/25 rounded-2xl p-3 border border-white/10">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dorado"></i> Escaneo ilimitado de hojas y tubérculos por foto</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dorado"></i> Plan de acción preventivo antes de cosechar</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dorado"></i> Sello de “Cosecha Sana Verificada” en el Catálogo</li>
+          </ul>
+
+          <button type="button" onclick="openPremiumUpgradeModal()"
+                  class="w-full bg-dorado hover:bg-dorado-dark text-stone-950 font-black text-sm py-3.5 rounded-2xl shadow-lg border-b-4 border-amber-700 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span>Activar Servicio Premium (Yape / Plin)</span>
+          </button>
+        </div>
+
+        <!-- Carga de foto de hoja o tubérculo (Bloqueado hasta activar Premium) -->
+        <div id="pestToolWrapper" class="space-y-5 opacity-60 pointer-events-none select-none transition-opacity">
+          <div class="bg-white rounded-3xl p-5 border-2 border-crema-border shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase bg-rose-100 text-rose-800 px-3 py-1 rounded-full">
+                <i class="fa-solid fa-camera mr-1"></i> Diagnóstico Preventivo
+              </span>
+              <span class="text-[11px] font-bold text-stone-500">Cutervo • Sierra Norte</span>
+            </div>
+
+            <div class="bg-crema rounded-2xl p-4 border-2 border-dashed border-campo/40 text-center space-y-3">
+              <div id="pestPhotoPreview" class="w-full h-40 rounded-2xl bg-white border border-crema-border overflow-hidden flex flex-col items-center justify-center text-stone-400">
+                <i class="fa-solid fa-leaf text-4xl text-campo/50 mb-2"></i>
+                <p class="text-xs font-bold text-stone-600 px-4">Toma o sube una foto de las hojas, tallos o papas de tu chacra</p>
+              </div>
+
+              <label class="inline-flex items-center justify-center gap-2 w-full bg-campo hover:bg-campo-dark text-white font-extrabold text-sm py-3.5 px-4 rounded-xl cursor-pointer shadow transition">
+                <i class="fa-solid fa-camera"></i>
+                <span>Tomar / Subir Foto de la Planta</span>
+                <input id="inputPestPhoto" type="file" accept="image/*" class="hidden" onchange="handlePestPhotoUpload(event)" />
+              </label>
+            </div>
+
+            <!-- Selección rápida de síntomas observados -->
+            <div class="space-y-2">
+              <label class="block text-xs font-extrabold text-stone-700 uppercase">¿Qué observas en el cultivo?</label>
+              <select id="pestSymptomSelect" onchange="analyzePestCondition()"
+                      class="w-full p-3.5 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-sm focus:border-campo outline-none">
+                <option value="rancha">Manchas oscuras / humedad en hojas (Rancha / Tizón Tardío)</option>
+                <option value="gorgojo">Túneles o agujeros internos en la papa (Gorgojo de los Andes)</option>
+                <option value="polilla">Larvas o galerías superficiales en tubérculos (Polilla)</option>
+                <option value="sano">Hojas verdes y tubérculos firmes sin manchas (Cultivo Sano)</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="analyzePestCondition(true)"
+                    class="w-full bg-dorado hover:bg-dorado-dark text-stone-950 font-black text-base py-3.5 rounded-2xl shadow-md border-b-4 border-amber-700 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+              <i class="fa-solid fa-microscope"></i>
+              <span>Analizar Estado Antes de Cosechar</span>
+            </button>
+          </div>
+
+          <!-- Resultado del Análisis IA de Plagas -->
+          <div id="pestResultCard" class="bg-white rounded-3xl p-5 border-2 border-campo shadow-md space-y-3.5">
+            <!-- Se renderiza dinámicamente con JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 9: SEGUIMIENTO DE RUTA DE ENVÍOS (PREMIUM PRO)   -->
+      <!-- ========================================================= -->
+      <section id="screen-tracking" class="screen-view space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateTo('home')" class="w-10 h-10 rounded-xl bg-white border border-crema-border flex items-center justify-center text-campo font-bold shadow-xs">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="text-xl font-black text-campo">Ruta de Envíos</h2>
+                <span class="bg-dorado text-stone-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">PRO</span>
+              </div>
+              <p class="text-xs font-semibold text-stone-600">Servicio Premium • Rastreo GPS de tu carga</p>
+            </div>
+          </div>
+          <span id="trackingPremiumPill" class="bg-amber-100 text-amber-900 text-[10px] font-black px-2.5 py-1 rounded-full border border-amber-300 shrink-0">
+            <i class="fa-solid fa-lock mr-1"></i> Plan Pago
+          </span>
+        </div>
+
+        <!-- Paywall Premium para Seguimiento de Ruta -->
+        <div id="trackingPremiumPaywall" class="bg-gradient-to-br from-stone-900 via-stone-800 to-campo-dark text-white rounded-3xl p-5 border-2 border-dorado shadow-xl space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1 bg-dorado text-stone-950 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
+                <i class="fa-solid fa-crown"></i> PAPA CUTERVO PRO
+              </span>
+              <h3 class="text-lg font-black mt-1.5 leading-snug">Seguimiento Satelital de Envíos</h3>
+              <p class="text-xs text-stone-200 mt-1">Controla en tiempo real el traslado de tus sacos y quintales desde la chacra hasta el comprador.</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-2.5 text-center border border-dorado/50 shrink-0">
+              <span class="block text-[10px] uppercase text-dorado font-bold">Campaña</span>
+              <span class="block text-xl font-black text-white">S/ 9.90</span>
+              <span class="block text-[9px] text-stone-300">incluye Plagas IA</span>
+            </div>
+          </div>
+
+          <ul class="space-y-1.5 text-xs text-emerald-100 font-medium bg-black/25 rounded-2xl p-3 border border-white/10">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dorado"></i> Mapa de recorrido y puntos de control en ruta</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dorado"></i> Hora estimada de llegada y alertas al comprador</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dorado"></i> Desbloquea también el Detector de Plagas IA</li>
+          </ul>
+
+          <button type="button" onclick="openPremiumUpgradeModal()"
+                  class="w-full bg-dorado hover:bg-dorado-dark text-stone-950 font-black text-sm py-3.5 rounded-2xl shadow-lg border-b-4 border-amber-700 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span>Activar Seguimiento PRO (Yape / Plin)</span>
+          </button>
+        </div>
+
+        <!-- Panel Interactivo de Rastreo GPS (Bloqueado hasta activar PRO) -->
+        <div id="trackingToolWrapper" class="space-y-4 opacity-60 pointer-events-none select-none transition-opacity">
+          <!-- Selector de envío activo -->
+          <div class="bg-white rounded-3xl p-4 border-2 border-crema-border shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="shipmentSelect" class="text-xs font-black text-campo uppercase">Envío en Curso</label>
+              <span id="shipmentStatusBadge" class="text-[10px] font-black bg-sky-100 text-sky-900 px-2.5 py-0.5 rounded-full uppercase">
+                <i class="fa-solid fa-truck-moving mr-1"></i> En tránsito
+              </span>
+            </div>
+            <select id="shipmentSelect" onchange="renderShipmentTracking()"
+                    class="w-full p-3 rounded-xl bg-crema border-2 border-crema-border font-bold text-stone-900 text-xs focus:border-campo outline-none">
+              <option value="0">Lote #104 • 12 Sacos Papa Amarilla (Sócota → Cutervo Centro)</option>
+              <option value="1">Lote #105 • 15 Quintales Papa Canchán (San Andrés → Mercado Central)</option>
+            </select>
+
+            <!-- Mapa Visual Esquemático de Ruta GPS -->
+            <div class="bg-gradient-to-b from-emerald-50 to-amber-50/60 rounded-2xl p-4 border border-campo/25 space-y-3 relative overflow-hidden">
+              <div class="flex items-center justify-between text-[11px] font-extrabold text-stone-700">
+                <span id="routeOriginLabel"><i class="fa-solid fa-location-dot text-campo mr-1"></i> Sócota</span>
+                <span id="routeEtaLabel" class="bg-white px-2.5 py-0.5 rounded-full border border-crema-border text-campo">Llegada: 25 min</span>
+                <span id="routeDestLabel"><i class="fa-solid fa-flag-checkered text-dorado-dark mr-1"></i> Cutervo</span>
+              </div>
+
+              <!-- Barra de progreso de ruta con camión animable -->
+              <div class="relative pt-5 pb-2">
+                <div id="truckMarker" style="left: 65%;" class="absolute top-0 -translate-x-1/2 transition-all duration-500 flex flex-col items-center">
+                  <span class="bg-campo text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow">🚛 42 km/h</span>
+                </div>
+                <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden border border-stone-300">
+                  <div id="routeProgressBar" style="width: 65%;" class="h-full bg-gradient-to-r from-campo to-dorado transition-all duration-500"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-bold text-stone-500 mt-1.5">
+                  <span>Salida Chacra</span>
+                  <span id="routeMidpointLabel">Cruce La Capilla (65%)</span>
+                  <span>Entrega Final</span>
+                </div>
+              </div>
+
+              <button type="button" onclick="advanceShipmentSimulation()"
+                      class="w-full bg-white hover:bg-campo-soft text-campo font-extrabold text-xs py-2.5 rounded-xl border border-campo/30 flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <span>Actualizar Ubicación GPS en Vivo</span>
+              </button>
+            </div>
+
+            <!-- Hitos de la ruta -->
+            <div id="routeTimeline" class="space-y-2 text-xs pt-1">
+              <!-- Renderizado dinámicamente -->
+            </div>
+
+            <!-- Datos del Transportista y Contacto Rápido -->
+            <div id="routeDriverCard" class="bg-crema rounded-2xl p-3.5 border border-crema-border flex items-center justify-between gap-2">
+              <!-- Renderizado dinámicamente -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA (5 PESTAÑAS GRANDES)    -->
+    <!-- ========================================================= -->
+    <nav class="bg-white border-t-2 border-crema-border px-1.5 py-2 sticky bottom-0 z-30 grid grid-cols-5 gap-1 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      <button onclick="navigateTo('home')" data-nav="home"
+              class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-campo bg-campo-soft font-extrabold transition">
+        <i class="fa-solid fa-house text-base"></i>
+        <span class="text-[10px] mt-1 leading-none">Inicio</span>
+      </button>
+
+      <button onclick="navigateTo('catalog')" data-nav="catalog"
+              class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 font-bold hover:text-campo transition">
+        <i class="fa-solid fa-store text-base"></i>
+        <span class="text-[10px] mt-1 leading-none">Catálogo</span>
+      </button>
+
+      <button onclick="navigateTo('contacts')" data-nav="contacts"
+              class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 font-bold hover:text-campo transition">
+        <i class="fa-solid fa-address-book text-base"></i>
+        <span class="text-[10px] mt-1 leading-none">Contactos</span>
+      </button>
+
+      <button onclick="navigateTo('records')" data-nav="records"
+              class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 font-bold hover:text-campo transition relative">
+        <i class="fa-solid fa-clipboard-list text-base"></i>
+        <span class="text-[10px] mt-1 leading-none">Registros</span>
+        <span id="recordsBadge" class="absolute top-1 right-2.5 w-4 h-4 rounded-full bg-dorado text-stone-950 text-[9px] font-black flex items-center justify-center">2</span>
+      </button>
+
+      <button onclick="navigateTo('calculator')" data-nav="calculator"
+              class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 font-bold hover:text-campo transition">
+        <i class="fa-solid fa-calculator text-base"></i>
+        <span class="text-[10px] mt-1 leading-none">Calcular</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALES INTERACTIVOS (WHATSAPP, LLAMADA, QR YAPE/PLIN)    -->
+  <!-- ========================================================= -->
+
+  <!-- Modal de Contacto Directo / WhatsApp / QR Yape -->
+  <div id="actionModal" class="fixed inset-0 bg-stone-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border-2 border-campo shadow-2xl space-y-4 animate-[fadeSlideUp_0.2s_ease-out]">
+      <div class="flex items-center justify-between border-b border-crema-border pb-3">
+        <h3 id="modalTitle" class="font-black text-lg text-campo">Contacto Directo</h3>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-crema text-stone-700 font-black flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="space-y-3 text-sm text-stone-800">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast Flotante (Reemplaza cualquier alert()) -->
+  <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl border-2 border-dorado text-sm font-bold flex items-center gap-2.5 max-w-[90vw]">
+    <i class="fa-solid fa-circle-check text-dorado text-lg"></i>
+    <span id="toastMessage">Acción completada</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA JAVASCRIPT DE LA APLICACIÓN                        -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * ESTADO GLOBAL, PRECIOS REFERENCIALES (POR SACO DE 100KG Y QUINTAL DE 50KG) Y FOTOS REALES
+     */
+    const REFERENCE_PRICES = {
+      'Papa Amarilla': { sacoPrice: 160.00, quintalPrice: 80.00 },
+      'Papa Canchán':  { sacoPrice: 120.00, quintalPrice: 60.00 },
+      'Papa Yungay':   { sacoPrice: 110.00, quintalPrice: 55.00 },
+      'Papa Única':    { sacoPrice: 95.00,  quintalPrice: 47.50 },
+      'Papa Blanca':   { sacoPrice: 120.00, quintalPrice: 60.00 }
+    };
+
+    const REAL_POTATO_PHOTOS = {
+      'Papa Amarilla': 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=80',
+      'Papa Canchán':  'https://images.unsplash.com/photo-1635774855536-9728f2610245?auto=format&fit=crop&w=400&q=80',
+      'Papa Yungay':   'https://images.unsplash.com/photo-1590165482129-1b8b27698780?auto=format&fit=crop&w=400&q=80',
+      'Papa Única':    'https://images.unsplash.com/photo-1603048719539-9ecb4aa395e3?auto=format&fit=crop&w=400&q=80',
+      'Papa Blanca':   'https://images.unsplash.com/photo-1508313880080-c4bef0730395?auto=format&fit=crop&w=400&q=80'
+    };
+
+    let harvests = [
+      {
+        id: 'harvest-1',
+        variety: 'Papa Amarilla',
+        quantity: 12,
+        unit: 'sacos',
+        unitPrice: 160.00,
+        farmer: 'Don Lucho - Chacra El Mirador',
+        location: 'Sócota - Cutervo',
+        phone: '976123456',
+        quality: 'Buena / Primera',
+        isMine: true,
+        sold: false,
+        customImage: null,
+        createdAt: 'Hace 25 min'
+      },
+      {
+        id: 'harvest-2',
+        variety: 'Papa Canchán',
+        quantity: 15,
+        unit: 'quintales',
+        unitPrice: 60.00,
+        farmer: 'Familia Fernández',
+        location: 'San Andrés de Cutervo',
+        phone: '945887766',
+        quality: 'Primera Selección',
+        isMine: false,
+        sold: false,
+        customImage: null,
+        createdAt: 'Hace 1 hora'
+      },
+      {
+        id: 'harvest-3',
+        variety: 'Papa Yungay',
+        quantity: 8,
+        unit: 'sacos',
+        unitPrice: 110.00,
+        farmer: 'Don Lucho - Chacra El Mirador',
+        location: 'Cutervo Centro',
+        phone: '976123456',
+        quality: 'Buena / Primera',
+        isMine: true,
+        sold: false,
+        customImage: null,
+        createdAt: 'Hace 2 horas'
+      },
+      {
+        id: 'harvest-4',
+        variety: 'Papa Única',
+        quantity: 20,
+        unit: 'quintales',
+        unitPrice: 47.50,
+        farmer: 'Asociación Valle Cutervino',
+        location: 'Querocotillo - Cutervo',
+        phone: '988332211',
+        quality: 'Buena',
+        isMine: false,
+        sold: false,
+        customImage: null,
+        createdAt: 'Hoy'
+      }
+    ];
+
+    let isRecording = false;
+    let recognition = null;
+    let currentFilter = 'Todas';
+    let currentContactFilter = 'Todos';
+    let pendingAnalyzedHarvest = null;
+    let uploadedPhotoDataUrl = null;
+    let toastTimeout = null;
+    let isPremiumActive = false;
+
+    const ACTIVE_SHIPMENTS = [
+      {
+        id: 'Lote #104',
+        cargo: '12 Sacos (1,200 kg) • Papa Amarilla',
+        origin: 'Sócota - Chacra El Mirador',
+        destination: 'Bodega Don Lucho (Cutervo)',
+        midpoint: 'Cruce La Capilla',
+        progress: 65,
+        eta: '25 min',
+        driver: 'Transporte Agrícola El Cutervino',
+        plate: 'M2B-841',
+        phone: '945112233',
+        steps: [
+          { time: '07:15 AM', text: 'Carga verificada y pesada en chacra (12 sacos)', done: true },
+          { time: '07:45 AM', text: 'Paso por punto de control Cruce La Capilla', done: true },
+          { time: '08:10 AM', text: 'Entrega estimada en Bodega Don Lucho', done: false }
+        ]
+      },
+      {
+        id: 'Lote #105',
+        cargo: '15 Quintales (750 kg) • Papa Canchán',
+        origin: 'San Andrés de Cutervo',
+        destination: 'Mercado Central Cutervo',
+        midpoint: 'Desvío Santo Tomás',
+        progress: 40,
+        eta: '40 min',
+        driver: 'Fletes Rápidos Sierra Norte',
+        plate: 'P4K-912',
+        phone: '988776655',
+        steps: [
+          { time: '06:50 AM', text: 'Salida de parcela en San Andrés de Cutervo', done: true },
+          { time: '07:30 AM', text: 'En ruta hacia desvío Santo Tomás', done: true },
+          { time: '08:10 AM', text: 'Descarga directa en Puesto 14 Mercado Central', done: false }
+        ]
+      }
+    ];
+
+    let shippingContacts = [
+      {
+        id: 'contact-1',
+        name: 'Bodega Don Lucho',
+        role: 'Comprador',
+        route: 'Cutervo Centro - Plaza Principal',
+        capacity: 'Compra directa por sacos (100 kg) y quintales (50 kg)',
+        rate: 'Pago al contado o Yape',
+        phone: '976445511',
+        completed: false
+      },
+      {
+        id: 'contact-2',
+        name: 'Transporte Agrícola El Cutervino',
+        role: 'Transporte',
+        route: 'Sócota • San Andrés • Cutervo',
+        capacity: 'Camión rural hasta 40 sacos (4 toneladas)',
+        rate: 'S/ 6.00 por saco',
+        phone: '945112233',
+        completed: false
+      },
+      {
+        id: 'contact-3',
+        name: 'Fletes Rápidos Sierra Norte',
+        role: 'Transporte',
+        route: 'Querocotillo • Callayuc • Cutervo • Chiclayo',
+        capacity: 'Camioneta 4x4 y camión mediano',
+        rate: 'S/ 8.00 por saco / S/ 4.50 quintal',
+        phone: '988776655',
+        completed: false
+      },
+      {
+        id: 'contact-4',
+        name: 'Comercializadora Mercado Central',
+        role: 'Comprador',
+        route: 'Mercado Central de Cutervo - Puesto 14',
+        capacity: 'Acopio diario de Papa Amarilla, Canchán y Yungay',
+        rate: 'Precio justo sin intermediarios',
+        phone: '976998877',
+        completed: false
+      }
+    ];
+
+    /**
+     * Genera la etiqueta <img> con la foto real de cada variedad de papa
+     * y un respaldo SVG automático en caso de baja señal rural
+     */
+    function getPotatoPhotoHTML(variety, customDataUrl = null) {
+      const photoUrl = customDataUrl || REAL_POTATO_PHOTOS[variety] || REAL_POTATO_PHOTOS['Papa Blanca'];
+      const fallbackSvg = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">` +
+        `<rect width="120" height="120" fill="#FAF8F2"/>` +
+        `<ellipse cx="60" cy="64" rx="34" ry="26" fill="#D4A359" stroke="#5D4037" stroke-width="3"/>` +
+        `<text x="60" y="106" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B5E20" text-anchor="middle">${variety}</text>` +
+        `</svg>`
+      );
+
+      return `<img src="${photoUrl}" alt="${variety}" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';" />`;
+    }
+
+    /**
+     * NAVEGACIÓN ENTRE PANTALLAS
+     */
+    function navigateTo(screenId) {
+      document.querySelectorAll('.screen-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('screen-' + screenId);
+      if (target) target.classList.add('active');
+
+      // Actualizar botones de barra inferior
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const navTarget = btn.getAttribute('data-nav');
+        if (navTarget === screenId || (screenId === 'voice' && navTarget === 'home') || (screenId === 'ai-result' && navTarget === 'home')) {
+          btn.classList.add('text-campo', 'bg-campo-soft', 'font-extrabold');
+          btn.classList.remove('text-stone-500', 'font-bold');
+        } else {
+          btn.classList.remove('text-campo', 'bg-campo-soft', 'font-extrabold');
+          btn.classList.add('text-stone-500', 'font-bold');
+        }
+      });
+
+      if (screenId === 'catalog') renderCatalog();
+      if (screenId === 'records') renderMyRecords();
+      if (screenId === 'contacts') renderShippingContacts();
+      if (screenId === 'tracking') renderShipmentTracking();
+      if (screenId === 'calculator') calculateNetProfit();
+
+      const mainEl = document.querySelector('main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    /**
+     * Notificación flotante no bloqueante (reemplaza alert())
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    /**
+     * PANTALLA 2: RECONOCIMIENTO DE VOZ (WEB SPEECH API MEJORADO + PARSER EN ESPAÑOL)
+     */
+    function applyManualDictation() {
+      const input = document.getElementById('manualDictationInput');
+      const text = input ? input.value.trim() : '';
+      if (!text) {
+        showToast('Escribe o dicta una frase primero');
+        return;
+      }
+      processSpokenText(text);
+    }
+
+    function toggleVoiceRecording() {
+      const btn = document.getElementById('btnRecordVoice');
+      const statusBox = document.getElementById('voiceStatusBox');
+      const micLabel = document.getElementById('micLabel');
+
+      if (isRecording) {
+        stopVoiceUI();
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        return;
+      }
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        statusBox.innerHTML = `<span class="text-amber-800">Tu navegador no soporta micrófono directo. Escribe arriba o usa los botones rápidos.</span>`;
+        showToast('Usa el cuadro de texto o botones rápidos');
+        return;
+      }
+
+      let gotFinalTranscript = false;
+      let latestTranscript = '';
+
+      try {
+        recognition = new SpeechRecognition();
+        recognition.lang = 'es-PE';
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 3;
+
+        recognition.onstart = () => {
+          isRecording = true;
+          btn.classList.add('mic-recording', 'bg-red-600');
+          btn.classList.remove('bg-campo');
+          micLabel.textContent = 'Escuchando';
+          statusBox.innerHTML = `<span class="text-red-600 flex items-center gap-2"><i class="fa-solid fa-wave-square animate-pulse"></i> Habla ahora... (ej. “Quince sacos de papa canchán”)</span>`;
+        };
+
+        recognition.onresult = (event) => {
+          let interimText = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const part = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              latestTranscript += ' ' + part;
+              gotFinalTranscript = true;
+            } else {
+              interimText += part;
+            }
+          }
+
+          const display = (latestTranscript || interimText).trim();
+          if (display) {
+            statusBox.innerHTML = `<span class="text-stone-800 italic">“${display}...”</span>`;
+          }
+
+          if (gotFinalTranscript && latestTranscript.trim()) {
+            processSpokenText(latestTranscript.trim());
+            stopVoiceUI();
+          }
+        };
+
+        recognition.onerror = (event) => {
+          stopVoiceUI();
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            statusBox.innerHTML = `<span class="text-red-700">Permiso de micrófono bloqueado por el navegador. Escribe tu frase arriba o toca un ejemplo.</span>`;
+          } else if (event.error === 'no-speech') {
+            statusBox.innerHTML = `<span class="text-amber-800">No se escuchó voz. Acércate al micrófono e intenta de nuevo.</span>`;
+          } else {
+            statusBox.innerHTML = `<span class="text-amber-800">Error de audio (${event.error}). Usa el cuadro de texto o botones rápidos.</span>`;
+          }
+        };
+
+        recognition.onend = () => {
+          if (!gotFinalTranscript && latestTranscript.trim()) {
+            processSpokenText(latestTranscript.trim());
+          }
+          stopVoiceUI();
+        };
+
+        recognition.start();
+      } catch (err) {
+        stopVoiceUI();
+        statusBox.innerHTML = `<span class="text-amber-800">No se pudo activar el micrófono aquí. Usa el cuadro de texto o botones rápidos.</span>`;
+      }
+    }
+
+    function stopVoiceUI() {
+      isRecording = false;
+      const btn = document.getElementById('btnRecordVoice');
+      const micLabel = document.getElementById('micLabel');
+      btn.classList.remove('mic-recording', 'bg-red-600');
+      btn.classList.add('bg-campo');
+      micLabel.textContent = 'Hablar';
+    }
+
+    function simulateVoicePhrase(phrase) {
+      stopVoiceUI();
+      processSpokenText(phrase);
+    }
+
+    /**
+     * Convierte números escritos en palabras en español (ej. "veinte", "quinientos", "diez") a valor numérico
+     */
+    function extractSpanishNumber(text) {
+      // 1. Buscar dígitos explícitos primero
+      const digitMatch = text.match(/(\d+(?:[.,]\d+)?)/);
+      if (digitMatch) {
+        return parseFloat(digitMatch[1].replace(',', '.'));
+      }
+
+      // 2. Diccionario de números en español habituales en cosechas
+      const wordsMap = {
+        'un': 1, 'uno': 1, 'una': 1,
+        'dos': 2, 'tres': 3, 'cuatro': 4, 'cinco': 5,
+        'seis': 6, 'siete': 7, 'ocho': 8, 'nueve': 9,
+        'diez': 10, 'once': 11, 'doce': 12, 'trece': 13, 'catorce': 14, 'quince': 15,
+        'dieciseis': 16, 'dieciséis': 16, 'diecisiete': 17, 'dieciocho': 18, 'diecinueve': 19,
+        'veinte': 20, 'veintiuno': 21, 'veintidos': 22, 'veintidós': 22, 'veinticinco': 25,
+        'treinta': 30, 'cuarenta': 40, 'cincuenta': 50, 'sesenta': 60,
+        'setenta': 70, 'ochenta': 80, 'noventa': 90,
+        'cien': 100, 'ciento': 100, 'doscientos': 200, 'trescientos': 300,
+        'cuatrocientos': 400, 'quinientos': 500, 'seiscientos': 600,
+        'setecientos': 700, 'ochocientos': 800, 'novecientos': 900, 'mil': 1000
+      };
+
+      const tokens = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/);
+      let total = 0;
+      let found = false;
+
+      for (const token of tokens) {
+        const clean = token.replace(/[^a-z0-9]/g, '');
+        if (wordsMap[clean] !== undefined) {
+          total += wordsMap[clean];
+          found = true;
+        }
+      }
+
+      return found && total > 0 ? total : 10;
+    }
+
+    function processSpokenText(text) {
+      const statusBox = document.getElementById('voiceStatusBox');
+      statusBox.innerHTML = `<span class="text-campo"><i class="fa-solid fa-quote-left mr-1"></i> ${text} <i class="fa-solid fa-quote-right ml-1"></i></span>`;
+
+      // Normalizar acentos y minúsculas para reconocimiento robusto
+      const normalized = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      // 1. Detectar variedad de papa
+      let detectedVariety = document.getElementById('inputVariety').value || 'Papa Amarilla';
+      if (normalized.includes('canchan') || normalized.includes('roja') || normalized.includes('rosada')) {
+        detectedVariety = 'Papa Canchán';
+      } else if (normalized.includes('yungay')) {
+        detectedVariety = 'Papa Yungay';
+      } else if (normalized.includes('unica')) {
+        detectedVariety = 'Papa Única';
+      } else if (normalized.includes('blanca')) {
+        detectedVariety = 'Papa Blanca';
+      } else if (normalized.includes('amarilla')) {
+        detectedVariety = 'Papa Amarilla';
+      }
+
+      // 2. Detectar cantidad numérica (dígitos o palabras en español)
+      let qty = extractSpanishNumber(normalized);
+
+      // 3. Detectar unidad (solo sacos de 100 kg y quintales de 50 kg)
+      let unit = 'sacos';
+      if (normalized.includes('quintal')) {
+        unit = 'quintales';
+      } else if (normalized.includes('saco') || normalized.includes('costal') || normalized.includes('bolsa')) {
+        unit = 'sacos';
+      } else if (normalized.includes('tonelada')) {
+        unit = 'sacos';
+        qty = qty * 10; // 1 tonelada = 10 sacos de 100 kg
+      } else if (normalized.includes('kilo') || normalized.includes('kg')) {
+        if (qty >= 100) {
+          unit = 'sacos';
+          qty = Math.max(1, Math.round(qty / 100));
+        } else {
+          unit = 'quintales';
+          qty = Math.max(1, Math.round(qty / 50));
+        }
+      }
+
+      // 4. Detectar distrito o comunidad de Cutervo si lo menciona
+      const locationSelect = document.getElementById('inputLocation');
+      if (normalized.includes('socota')) locationSelect.value = 'Sócota - Cutervo';
+      else if (normalized.includes('san andres')) locationSelect.value = 'San Andrés de Cutervo';
+      else if (normalized.includes('santo tomas')) locationSelect.value = 'Santo Tomás - Cutervo';
+      else if (normalized.includes('querocotillo')) locationSelect.value = 'Querocotillo - Cutervo';
+      else if (normalized.includes('callayuc')) locationSelect.value = 'Callayuc - Cutervo';
+      else if (normalized.includes('cutervo')) locationSelect.value = 'Cutervo Centro';
+
+      // Rellenar formulario automáticamente
+      document.getElementById('inputVariety').value = detectedVariety;
+      document.getElementById('inputQuantity').value = qty;
+      document.getElementById('inputUnit').value = unit;
+      syncSuggestedCustomPrice();
+      updatePhotoPreview();
+
+      showToast(`Dictado reconocido: ${qty} ${unit} de ${detectedVariety}`);
+    }
+
+    /**
+     * Sincroniza el precio sugerido según variedad y unidad (sacos 100kg o quintales 50kg)
+     * permitiendo que el agricultor lo personalice libremente
+     */
+    function syncSuggestedCustomPrice(notify = false) {
+      const variety = document.getElementById('inputVariety').value;
+      const unit = document.getElementById('inputUnit').value;
+      const ref = REFERENCE_PRICES[variety];
+      if (!ref) return;
+
+      const suggested = unit === 'quintales' ? ref.quintalPrice : ref.sacoPrice;
+      const unitDesc = unit === 'quintales' ? 'quintal (50 kg)' : 'saco (100 kg)';
+      const priceInput = document.getElementById('inputCustomPrice');
+      const hintEl = document.getElementById('customPriceHint');
+
+      if (priceInput) priceInput.value = suggested.toFixed(2);
+      if (hintEl) {
+        hintEl.textContent = `Precio referencial en Cutervo: S/ ${suggested.toFixed(2)} por ${unitDesc}. Puedes ajustarlo libremente.`;
+      }
+      if (notify) {
+        showToast(`Precio sugerido aplicado: S/ ${suggested.toFixed(2)}`);
+      }
+    }
+    document.getElementById('inputVariety').addEventListener('change', () => {
+      syncSuggestedCustomPrice();
+      if (!uploadedPhotoDataUrl) updatePhotoPreview();
+    });
+
+    /**
+     * PANTALLA 2 -> PANTALLA 3: ANÁLISIS CON IA Y CÁLCULO DE PRECIO JUSTO / PERSONALIZADO
+     */
+    function handleAnalyzeHarvest(event) {
+      event.preventDefault();
+
+      const variety = document.getElementById('inputVariety').value;
+      const quantity = parseFloat(document.getElementById('inputQuantity').value) || 10;
+      const unit = document.getElementById('inputUnit').value;
+      const location = document.getElementById('inputLocation').value;
+      const farmer = document.getElementById('inputFarmer').value.trim() || 'Agricultor Cutervo';
+      const phone = document.getElementById('inputPhone').value.replace(/\s+/g, '') || '976000000';
+
+      // Obtener precio referencial y el precio personalizado ingresado por el agricultor
+      const ref = REFERENCE_PRICES[variety];
+      const suggestedRefPrice = unit === 'quintales' ? ref.quintalPrice : ref.sacoPrice;
+      const customPriceInput = parseFloat(document.getElementById('inputCustomPrice').value);
+      const unitPrice = (!isNaN(customPriceInput) && customPriceInput > 0) ? customPriceInput : suggestedRefPrice;
+      const weightKg = unit === 'quintales' ? quantity * 50 : quantity * 100;
+
+      pendingAnalyzedHarvest = {
+        id: 'harvest-' + Date.now(),
+        variety,
+        quantity,
+        unit,
+        unitPrice,
+        farmer,
+        location,
+        phone,
+        quality: 'Buena / Primera',
+        isMine: true,
+        sold: false,
+        customImage: uploadedPhotoDataUrl,
+        createdAt: 'Publicado ahora'
+      };
+
+      // Poblar Pantalla 3 (Resultado IA)
+      const unitSingular = unit === 'quintales' ? 'saco (100 kg)' : 'saco (100 kg)';
+      const realUnitSingular = unit === 'quintales' ? 'quintal (50 kg)' : 'saco (100 kg)';
+      document.getElementById('aiResultVariety').textContent = variety;
+      document.getElementById('aiResultQtyLoc').textContent = `${quantity} ${unit} (${weightKg} kg) • ${location}`;
+      document.getElementById('aiReferenceBadge').textContent = `Sugerido: S/ ${suggestedRefPrice.toFixed(2)}`;
+      document.getElementById('aiEditableUnitPrice').value = unitPrice.toFixed(2);
+      document.getElementById('aiUnitSingularLabel').textContent = `por ${realUnitSingular}`;
+
+      updateAIResultTotals();
+
+      const imgBox = document.getElementById('aiResultImage');
+      imgBox.innerHTML = getPotatoPhotoHTML(variety, uploadedPhotoDataUrl);
+
+      navigateTo('ai-result');
+    }
+
+    function updateAIResultTotals() {
+      if (!pendingAnalyzedHarvest) return;
+      const editedPrice = parseFloat(document.getElementById('aiEditableUnitPrice').value) || 0;
+      pendingAnalyzedHarvest.unitPrice = editedPrice;
+
+      const totalJusto = +(pendingAnalyzedHarvest.quantity * editedPrice).toFixed(2);
+      const totalIntermediario = +(totalJusto * 0.60).toFixed(2);
+      const extraGain = +(totalJusto - totalIntermediario).toFixed(2);
+
+      document.getElementById('aiSuggestedTotal').textContent = `S/ ${totalJusto.toFixed(2)}`;
+      document.getElementById('aiMiddlemanTotal').textContent = `S/ ${totalIntermediario.toFixed(2)}`;
+      document.getElementById('aiExtraGain').textContent = `+ S/ ${extraGain.toFixed(2)}`;
+    }
+
+    /**
+     * VISTA PREVIA DE FOTO DE COSECHA Y PUBLICACIÓN EN CATÁLOGO
+     */
+    function updatePhotoPreview() {
+      const container = document.getElementById('photoPreviewContainer');
+      const varietyEl = document.getElementById('inputVariety');
+      if (!container || !varietyEl) return;
+      container.innerHTML = getPotatoPhotoHTML(varietyEl.value, uploadedPhotoDataUrl);
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadedPhotoDataUrl = e.target.result;
+        updatePhotoPreview();
+        showToast('Foto de cosecha cargada');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function publishAnalyzedHarvest() {
+      if (!pendingAnalyzedHarvest) return;
+      harvests.unshift({ ...pendingAnalyzedHarvest });
+      pendingAnalyzedHarvest = null;
+      uploadedPhotoDataUrl = null;
+      const fileInput = document.getElementById('inputPhoto');
+      if (fileInput) fileInput.value = '';
+      updatePhotoPreview();
+      updateRecordsBadge();
+      showToast('¡Cosecha publicada en el Catálogo!');
+      navigateTo('catalog');
+    }
+
+    /**
+     * PANTALLA 4: CATÁLOGO DE COSECHAS Y CONTACTO DIRECTO / QR YAPE
+     */
+    function filterCatalog(variety) {
+      currentFilter = variety;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        const isMatch = (variety === 'Todas' && btn.textContent.includes('Todas')) ||
+                        variety.toLowerCase().includes(btn.textContent.trim().toLowerCase());
+        if (isMatch) {
+          btn.classList.add('bg-campo', 'text-white', 'font-extrabold');
+          btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-crema-border', 'font-bold');
+        } else {
+          btn.classList.remove('bg-campo', 'text-white', 'font-extrabold');
+          btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-crema-border', 'font-bold');
+        }
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById('catalogList');
+      if (!container) return;
+
+      const available = harvests.filter(h => !h.sold && (currentFilter === 'Todas' || h.variety === currentFilter));
+
+      if (available.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 text-center border border-crema-border space-y-3">
+            <p class="text-sm font-bold text-stone-600">No hay cosechas disponibles en esta categoría.</p>
+            <button onclick="navigateTo('voice')" class="bg-campo text-white font-extrabold text-xs px-4 py-3 rounded-xl">
+              Publicar Cosecha
+            </button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = available.map(item => {
+        const weightKg = item.unit === 'quintales' ? item.quantity * 50 : item.quantity * 100;
+        const unitLabel = item.unit === 'quintales' ? 'quintal (50 kg)' : 'saco (100 kg)';
+        const total = (item.quantity * item.unitPrice).toFixed(2);
+        const waText = encodeURIComponent(`Hola ${item.farmer}, vi tu ${item.variety} (${item.quantity} ${item.unit} a S/ ${item.unitPrice.toFixed(2)}) en PAPA CUTERVO. Me interesa comprar directo.`);
+
+        return `
+          <div class="bg-white rounded-3xl p-4 border-2 border-crema-border shadow-sm space-y-3">
+            <div class="flex gap-3.5">
+              <div class="w-24 h-24 rounded-2xl overflow-hidden border border-crema-border shrink-0 bg-crema">
+                ${getPotatoPhotoHTML(item.variety, item.customImage)}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase bg-campo-soft text-campo px-2 py-0.5 rounded-full">
+                    ${item.quality}
+                  </span>
+                  <span class="text-[10px] font-semibold text-stone-400">${item.createdAt}</span>
+                </div>
+                <h3 class="text-lg font-black text-stone-900 mt-1 truncate">${item.variety}</h3>
+                <p class="text-xs font-bold text-stone-600">${item.quantity} ${item.unit} (${weightKg} kg)</p>
+                <p class="text-xs font-semibold text-stone-500 truncate mt-0.5">
+                  <i class="fa-solid fa-location-dot text-campo mr-1"></i>${item.location} • ${item.farmer}
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-crema rounded-2xl px-3.5 py-2.5 flex items-center justify-between border border-crema-border">
+              <div>
+                <p class="text-[10px] font-bold text-stone-500 uppercase">Precio Directo</p>
+                <p class="text-lg font-black text-campo">S/ ${item.unitPrice.toFixed(2)} <span class="text-xs font-bold text-stone-600">/ ${unitLabel}</span></p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold text-stone-500 uppercase">Lote Total</p>
+                <p class="text-base font-black text-stone-900">S/ ${total}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <a href="https://wa.me/51${item.phone}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                 class="bg-[#1E8E3E] hover:bg-[#177331] text-white font-extrabold text-xs py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 shadow-xs">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WhatsApp</span>
+              </a>
+              <a href="tel:+51${item.phone}"
+                 class="bg-campo hover:bg-campo-dark text-white font-extrabold text-xs py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 shadow-xs">
+                <i class="fa-solid fa-phone"></i>
+                <span>Llamar</span>
+              </a>
+              <button onclick="openYapeModal('${item.farmer}', '${item.phone}', '${total}')"
+                      class="bg-purple-700 hover:bg-purple-800 text-white font-extrabold text-xs py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 shadow-xs">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Yape / Plin</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openYapeModal(farmer, phone, total) {
+      document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-qrcode text-purple-700 mr-1.5"></i> Pago Directo QR`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="text-center space-y-3">
+          <p class="text-xs font-bold text-stone-600">Transfiere directo al agricultor sin comisiones:</p>
+          <div class="w-40 h-40 mx-auto bg-purple-50 border-2 border-purple-700 rounded-2xl flex flex-col items-center justify-center p-3">
+            <i class="fa-solid fa-qrcode text-6xl text-purple-800"></i>
+            <span class="text-[10px] font-black text-purple-900 mt-2 uppercase">Yape / Plin Verificado</span>
+          </div>
+          <div>
+            <p class="font-black text-base text-stone-900">${farmer}</p>
+            <p class="text-sm font-extrabold text-purple-800">Celular: ${phone}</p>
+            <p class="text-xs font-bold text-campo mt-1">Monto referencial lote: S/ ${total}</p>
+          </div>
+        </div>
+      `;
+      showModal();
+    }
+
+    /**
+     * PANTALLA 5: CALCULADORA DE GANANCIA NETA
+     */
+    function syncCalcUnitPrice() {
+      const variety = document.getElementById('calcVariety').value;
+      const unit = document.getElementById('calcUnit').value;
+      const ref = REFERENCE_PRICES[variety];
+      if (!ref) return;
+      document.getElementById('calcPrice').value = (unit === 'quintales' ? ref.quintalPrice : ref.sacoPrice).toFixed(2);
+      calculateNetProfit();
+    }
+
+    function calculateNetProfit() {
+      const qtyEl = document.getElementById('calcQty');
+      if (!qtyEl) return;
+
+      const qty = parseFloat(qtyEl.value) || 0;
+      const unitPrice = parseFloat(document.getElementById('calcPrice').value) || 0;
+      const transport = parseFloat(document.getElementById('calcTransport').value) || 0;
+
+      const gross = qty * unitPrice;
+      const net = Math.max(0, gross - transport);
+      const middlemanNet = Math.max(0, (gross * 0.60) - transport);
+      const extra = Math.max(0, net - middlemanNet);
+
+      document.getElementById('calcGrossDisplay').textContent = `S/ ${gross.toFixed(2)}`;
+      document.getElementById('calcTransportDisplay').textContent = `- S/ ${transport.toFixed(2)}`;
+      document.getElementById('calcNetDisplay').textContent = `S/ ${net.toFixed(2)}`;
+      document.getElementById('calcVsMiddlemanDisplay').textContent = `Ganas +S/ ${extra.toFixed(2)} más que vendiendo a intermediarios.`;
+    }
+
+    function speakCalculationResult() {
+      const qty = document.getElementById('calcQty').value;
+      const unit = document.getElementById('calcUnit').value === 'quintales' ? 'quintales de cincuenta kilos' : 'sacos de cien kilos';
+      const transport = document.getElementById('calcTransport').value;
+      const netText = document.getElementById('calcNetDisplay').textContent.replace('S/', '').trim();
+
+      const spokenMessage = `Amigo agricultor, vendiendo ${qty} ${unit} de papa y descontando ${transport} soles de transporte, tu ganancia neta es de ${netText} soles. ¡Sin intermediarios ganas mucho más!`;
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(spokenMessage);
+        utterance.lang = 'es-PE';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+        showToast('Reproduciendo asistente de voz...');
+      } else {
+        showToast(`Tu ganancia neta es S/ ${netText}`);
+      }
+    }
+
+    /**
+     * PANTALLA 6A: MIS REGISTROS (COSECHAS Y CONTACTOS REGISTRADOS)
+     */
+    function updateRecordsBadge() {
+      const count = harvests.filter(h => h.isMine).length + shippingContacts.length;
+      const badge = document.getElementById('recordsBadge');
+      if (!badge) return;
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'flex' : 'none';
+    }
+
+    function renderMyRecords() {
+      const container = document.getElementById('myRecordsList');
+      if (!container) return;
+      const myItems = harvests.filter(h => h.isMine);
+
+      if (myItems.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-5 text-center border border-crema-border space-y-3">
+            <p class="text-sm font-bold text-stone-600">Aún no has registrado cosechas propias.</p>
+            <button onclick="navigateTo('voice')" class="bg-campo text-white font-extrabold text-xs px-4 py-3 rounded-xl">
+              <i class="fa-solid fa-microphone mr-1"></i> Registrar mi primera cosecha
+            </button>
+          </div>`;
+      } else {
+        container.innerHTML = myItems.map(item => {
+          const total = (item.quantity * item.unitPrice).toFixed(2);
+          return `
+            <div class="bg-white rounded-2xl p-4 border-2 ${item.sold ? 'border-stone-200 opacity-75' : 'border-campo/30'} shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="inline-block text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${item.sold ? 'bg-stone-200 text-stone-700' : 'bg-campo-soft text-campo'}">
+                    ${item.sold ? 'Vendida' : 'Activa en Catálogo'}
+                  </span>
+                  <h3 class="text-lg font-black text-stone-900 mt-1">${item.variety}</h3>
+                  <p class="text-xs font-bold text-stone-600">${item.quantity} ${item.unit} • S/ ${item.unitPrice.toFixed(2)} c/u (Total: S/ ${total})</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <button onclick="toggleSoldStatus('${item.id}')"
+                        class="py-2.5 px-2 rounded-xl font-extrabold text-[11px] flex items-center justify-center gap-1 transition ${item.sold ? 'bg-amber-100 text-amber-900' : 'bg-campo text-white'}">
+                  <i class="fa-solid ${item.sold ? 'fa-rotate-left' : 'fa-circle-check'}"></i>
+                  <span>${item.sold ? 'Reactivar' : 'Vendida'}</span>
+                </button>
+
+                <button onclick="deleteRecord('${item.id}')"
+                        class="py-2.5 px-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-extrabold text-[11px] flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span>Eliminar</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderRegisteredContactsInRecords();
+    }
+
+    function renderRegisteredContactsInRecords() {
+      const container = document.getElementById('myRegisteredContactsList');
+      if (!container) return;
+
+      if (shippingContacts.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 text-center border border-crema-border space-y-2">
+            <p class="text-xs font-bold text-stone-600">No tienes contactos registrados.</p>
+            <button onclick="openAddContactModal()" class="bg-dorado text-stone-950 font-extrabold text-xs px-3.5 py-2 rounded-xl">
+              + Agregar Contacto
+            </button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = shippingContacts.map(c => {
+        const isTransport = c.role === 'Transporte';
+        return `
+          <div class="bg-white rounded-2xl p-4 border-2 ${c.completed ? 'border-stone-200 bg-stone-50/70' : 'border-sky-200'} shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${isTransport ? 'bg-sky-100 text-sky-900' : 'bg-dorado-light text-amber-950'}">
+                    ${isTransport ? 'Transporte' : 'Comprador'}
+                  </span>
+                  <span class="inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${c.completed ? 'bg-emerald-100 text-campo' : 'bg-amber-100 text-amber-800'}">
+                    ${c.completed ? '✔ Servicio Realizado' : 'Pendiente / Activo'}
+                  </span>
+                </div>
+                <h4 class="text-base font-black text-stone-900 mt-1">${c.name}</h4>
+                <p class="text-xs font-semibold text-stone-600">${c.route} • Cel: ${c.phone}</p>
+                <p class="text-xs font-bold text-campo mt-0.5">${c.rate}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button onclick="toggleContactCompleted('${c.id}')"
+                      class="py-2 px-2 rounded-xl font-extrabold text-[11px] flex items-center justify-center gap-1 transition ${c.completed ? 'bg-amber-100 text-amber-900' : 'bg-campo text-white'}">
+                <i class="fa-solid ${c.completed ? 'fa-rotate-left' : 'fa-check-double'}"></i>
+                <span>${c.completed ? 'Reactivar' : 'Realizado'}</span>
+              </button>
+
+              <button onclick="openEditContactModal('${c.id}')"
+                      class="py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 font-extrabold text-[11px] flex items-center justify-center gap-1 transition">
+                <i class="fa-solid fa-pen"></i>
+                <span>Editar</span>
+              </button>
+
+              <button onclick="deleteContact('${c.id}')"
+                      class="py-2 px-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-extrabold text-[11px] flex items-center justify-center gap-1 transition">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Eliminar</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleContactCompleted(id) {
+      const contact = shippingContacts.find(c => c.id === id);
+      if (!contact) return;
+      contact.completed = !contact.completed;
+      renderMyRecords();
+      renderShippingContacts();
+      showToast(contact.completed ? 'Marcado como servicio realizado' : 'Contacto reactivado');
+    }
+
+    function deleteContact(id) {
+      shippingContacts = shippingContacts.filter(c => c.id !== id);
+      updateRecordsBadge();
+      renderMyRecords();
+      renderShippingContacts();
+      showToast('Contacto eliminado de tus registros');
+    }
+
+    function openEditContactModal(id) {
+      const c = shippingContacts.find(item => item.id === id);
+      if (!c) return;
+
+      document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-campo mr-1.5"></i> Editar Contacto`;
+      document.getElementById('modalBody').innerHTML = `
+        <form onsubmit="saveEditedContact(event, '${c.id}')" class="space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Nombre o Empresa</label>
+            <input id="editContactName" type="text" required value="${c.name}"
+                   class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Tipo</label>
+              <select id="editContactRole" class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold">
+                <option value="Transporte" ${c.role === 'Transporte' ? 'selected' : ''}>Transporte / Flete</option>
+                <option value="Comprador" ${c.role === 'Comprador' ? 'selected' : ''}>Comprador Directo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Celular (9 dígitos)</label>
+              <input id="editContactPhone" type="tel" required maxlength="9" value="${c.phone}"
+                     class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Ruta o Ubicación</label>
+            <input id="editContactRoute" type="text" required value="${c.route}"
+                   class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Tarifa / Condición</label>
+            <input id="editContactRate" type="text" required value="${c.rate}"
+                   class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+          </div>
+          <button type="submit" class="w-full bg-campo text-white font-black text-sm py-3 rounded-xl shadow">
+            Guardar Cambios
+          </button>
+        </form>
+      `;
+      showModal();
+    }
+
+    function saveEditedContact(event, id) {
+      event.preventDefault();
+      const contact = shippingContacts.find(item => item.id === id);
+      if (!contact) return;
+
+      contact.name = document.getElementById('editContactName').value.trim();
+      contact.role = document.getElementById('editContactRole').value;
+      contact.phone = document.getElementById('editContactPhone').value.replace(/\s+/g, '');
+      contact.route = document.getElementById('editContactRoute').value.trim();
+      contact.rate = document.getElementById('editContactRate').value.trim();
+
+      closeModal();
+      renderMyRecords();
+      renderShippingContacts();
+      showToast('Contacto actualizado correctamente');
+    }
+
+    function toggleSoldStatus(id) {
+      const item = harvests.find(h => h.id === id);
+      if (!item) return;
+      item.sold = !item.sold;
+      renderMyRecords();
+      showToast(item.sold ? 'Cosecha marcada como vendida' : 'Cosecha publicada nuevamente');
+    }
+
+    function deleteRecord(id) {
+      harvests = harvests.filter(h => h.id !== id);
+      updateRecordsBadge();
+      renderMyRecords();
+      showToast('Registro eliminado');
+    }
+
+    /**
+     * PANTALLA 7: CONTACTOS PARA ENVÍO Y COMPRADORES LOCALES
+     */
+    function filterContacts(role) {
+      currentContactFilter = role;
+      document.querySelectorAll('.contact-filter-btn').forEach(btn => {
+        const match = (role === 'Todos' && btn.textContent.includes('Todos')) || btn.textContent.includes(role);
+        if (match) {
+          btn.classList.add('bg-campo', 'text-white', 'font-extrabold');
+          btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-crema-border', 'font-bold');
+        } else {
+          btn.classList.remove('bg-campo', 'text-white', 'font-extrabold');
+          btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-crema-border', 'font-bold');
+        }
+      });
+      renderShippingContacts();
+    }
+
+    function renderShippingContacts() {
+      const container = document.getElementById('shippingContactsList');
+      if (!container) return;
+
+      const filtered = shippingContacts.filter(c => currentContactFilter === 'Todos' || c.role === currentContactFilter);
+
+      container.innerHTML = filtered.map(c => {
+        const isTransport = c.role === 'Transporte';
+        const badgeStyle = isTransport ? 'bg-sky-100 text-sky-900' : 'bg-dorado-light text-amber-950';
+        const iconClass = isTransport ? 'fa-truck-fast text-sky-700 bg-sky-50' : 'fa-store text-campo bg-campo-soft';
+        const waMsg = encodeURIComponent(`Hola ${c.name}, te contacto desde la app PAPA CUTERVO para coordinar ${isTransport ? 'el envío / flete de mi cosecha de papa' : 'la venta directa de mi cosecha de papa'}.`);
+
+        return `
+          <div class="bg-white rounded-3xl p-4 border border-crema-border shadow-sm space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-2xl ${iconClass} flex items-center justify-center text-xl shrink-0 border border-crema-border">
+                <i class="fa-solid ${isTransport ? 'fa-truck-fast' : 'fa-store'}"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                  ${isTransport ? 'Transporte / Flete' : 'Comprador Directo'}
+                </span>
+                <h3 class="text-base font-black text-stone-900 mt-1 truncate">${c.name}</h3>
+                <p class="text-xs font-bold text-stone-600 mt-0.5">
+                  <i class="fa-solid fa-route text-campo mr-1"></i> ${c.route}
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-crema rounded-2xl p-3 border border-crema-border text-xs space-y-1">
+              <p class="font-semibold text-stone-700"><i class="fa-solid fa-box-open text-dorado-dark mr-1.5"></i> ${c.capacity}</p>
+              <p class="font-extrabold text-campo"><i class="fa-solid fa-tag mr-1.5"></i> ${c.rate}</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://wa.me/51${c.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                 class="bg-[#1E8E3E] hover:bg-[#177331] text-white font-extrabold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Coordinar Envío</span>
+              </a>
+              <a href="tel:+51${c.phone}"
+                 class="bg-campo hover:bg-campo-dark text-white font-extrabold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-phone"></i>
+                <span>Llamar (${c.phone})</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddContactModal() {
+      document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-user-plus text-campo mr-1.5"></i> Nuevo Contacto`;
+      document.getElementById('modalBody').innerHTML = `
+        <form onsubmit="saveNewShippingContact(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Nombre o Empresa</label>
+            <input id="newContactName" type="text" required placeholder="Ej. Transportes San Juan"
+                   class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Tipo</label>
+              <select id="newContactRole" class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold">
+                <option value="Transporte">Transporte / Flete</option>
+                <option value="Comprador">Comprador Directo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Celular (9 dígitos)</label>
+              <input id="newContactPhone" type="tel" required maxlength="9" placeholder="976000111"
+                     class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Ruta o Ubicación</label>
+            <input id="newContactRoute" type="text" required placeholder="Ej. Sócota - Cutervo"
+                   class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-stone-700 uppercase mb-1">Tarifa / Condición</label>
+            <input id="newContactRate" type="text" required placeholder="Ej. S/ 6.00 por saco"
+                   class="w-full p-2.5 rounded-xl bg-crema border border-crema-border text-xs font-bold" />
+          </div>
+          <button type="submit" class="w-full bg-campo text-white font-black text-sm py-3 rounded-xl shadow">
+            Guardar Contacto
+          </button>
+        </form>
+      `;
+      showModal();
+    }
+
+    function saveNewShippingContact(event) {
+      event.preventDefault();
+      const name = document.getElementById('newContactName').value.trim();
+      const role = document.getElementById('newContactRole').value;
+      const phone = document.getElementById('newContactPhone').value.replace(/\s+/g, '');
+      const route = document.getElementById('newContactRoute').value.trim();
+      const rate = document.getElementById('newContactRate').value.trim();
+
+      shippingContacts.unshift({
+        id: 'contact-' + Date.now(),
+        name,
+        role,
+        route,
+        capacity: role === 'Transporte' ? 'Carga por sacos (100 kg) y quintales (50 kg)' : 'Compra directa del productor',
+        rate,
+        phone,
+        completed: false
+      });
+
+      closeModal();
+      updateRecordsBadge();
+      renderShippingContacts();
+      renderMyRecords();
+      showToast('Contacto agregado a Contactos y Registros');
+    }
+
+    /**
+     * PANTALLA 8 Y 9: SERVICIOS PREMIUM (DETECTOR DE PLAGAS Y SEGUIMIENTO DE RUTA)
+     */
+    function openPremiumUpgradeModal() {
+      document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-crown text-dorado-dark mr-1.5"></i> Activar Plan PRO`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="text-center space-y-3">
+          <span class="inline-block bg-dorado-light text-amber-950 text-[11px] font-black px-3 py-1 rounded-full uppercase">
+            Pack Completo PRO • Toda la Campaña
+          </span>
+          <p class="text-xs font-semibold text-stone-600">
+            Realiza tu pago único de <strong class="text-stone-900">S/ 9.90</strong> vía Yape o Plin para habilitar el <strong>Detector de Plagas IA</strong> y el <strong>Seguimiento GPS de Envíos</strong>:
+          </p>
+          <div class="w-36 h-36 mx-auto bg-purple-50 border-2 border-purple-700 rounded-2xl flex flex-col items-center justify-center p-2.5">
+            <i class="fa-solid fa-qrcode text-5xl text-purple-800"></i>
+            <span class="text-[10px] font-black text-purple-900 mt-1.5 uppercase">Yape / Plin: 976 000 999</span>
+          </div>
+          <p class="text-[11px] text-stone-500">Titular: PAPA CUTERVO AGROTECH S.A.C.</p>
+          <button type="button" onclick="activatePremiumService()"
+                  class="w-full bg-campo hover:bg-campo-dark text-white font-black text-sm py-3 rounded-xl shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-circle-check text-dorado"></i>
+            <span>Confirmar Pago y Activar Ahora</span>
+          </button>
+        </div>
+      `;
+      showModal();
+    }
+
+    function activatePremiumService() {
+      isPremiumActive = true;
+      closeModal();
+
+      // Desbloquear Detector de Plagas
+      const paywall = document.getElementById('pestPremiumPaywall');
+      const wrapper = document.getElementById('pestToolWrapper');
+      const statusPill = document.getElementById('premiumStatusPill');
+
+      if (paywall) paywall.classList.add('hidden');
+      if (wrapper) {
+        wrapper.classList.remove('opacity-60', 'pointer-events-none', 'select-none');
+      }
+      if (statusPill) {
+        statusPill.className = 'bg-campo-soft text-campo text-[10px] font-black px-2.5 py-1 rounded-full border border-campo/30 shrink-0';
+        statusPill.innerHTML = '<i class="fa-solid fa-crown text-dorado-dark mr-1"></i> PRO Activo';
+      }
+
+      // Desbloquear Seguimiento de Ruta de Envíos
+      const trackPaywall = document.getElementById('trackingPremiumPaywall');
+      const trackWrapper = document.getElementById('trackingToolWrapper');
+      const trackPill = document.getElementById('trackingPremiumPill');
+
+      if (trackPaywall) trackPaywall.classList.add('hidden');
+      if (trackWrapper) {
+        trackWrapper.classList.remove('opacity-60', 'pointer-events-none', 'select-none');
+      }
+      if (trackPill) {
+        trackPill.className = 'bg-campo-soft text-campo text-[10px] font-black px-2.5 py-1 rounded-full border border-campo/30 shrink-0';
+        trackPill.innerHTML = '<i class="fa-solid fa-crown text-dorado-dark mr-1"></i> PRO Activo';
+      }
+
+      renderShipmentTracking();
+      showToast('¡Plan PRO activado! Rastreo GPS y Detector de Plagas desbloqueados.');
+    }
+
+    function renderShipmentTracking() {
+      const select = document.getElementById('shipmentSelect');
+      if (!select) return;
+      const idx = parseInt(select.value, 10) || 0;
+      const s = ACTIVE_SHIPMENTS[idx] || ACTIVE_SHIPMENTS[0];
+
+      document.getElementById('routeOriginLabel').innerHTML = `<i class="fa-solid fa-location-dot text-campo mr-1"></i> ${s.origin.split('-')[0].trim()}`;
+      document.getElementById('routeDestLabel').innerHTML = `<i class="fa-solid fa-flag-checkered text-dorado-dark mr-1"></i> ${s.destination.split('(')[0].trim()}`;
+      document.getElementById('routeEtaLabel').textContent = s.progress >= 100 ? '¡Entregado!' : `Llegada: ${s.eta}`;
+      document.getElementById('routeProgressBar').style.width = `${s.progress}%`;
+      document.getElementById('truckMarker').style.left = `${Math.min(92, Math.max(10, s.progress))}%`;
+      document.getElementById('routeMidpointLabel').textContent = `${s.midpoint} (${s.progress}%)`;
+
+      const badge = document.getElementById('shipmentStatusBadge');
+      if (s.progress >= 100) {
+        badge.className = 'text-[10px] font-black bg-campo-soft text-campo px-2.5 py-0.5 rounded-full uppercase';
+        badge.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Entregado';
+      } else {
+        badge.className = 'text-[10px] font-black bg-sky-100 text-sky-900 px-2.5 py-0.5 rounded-full uppercase';
+        badge.innerHTML = '<i class="fa-solid fa-truck-moving mr-1"></i> En tránsito';
+      }
+
+      const timeline = document.getElementById('routeTimeline');
+      if (timeline) {
+        timeline.innerHTML = s.steps.map(st => `
+          <div class="flex items-start gap-2.5 p-2 rounded-xl ${st.done ? 'bg-campo-soft/60 text-stone-800' : 'bg-crema text-stone-500'}">
+            <i class="fa-solid ${st.done ? 'fa-circle-check text-campo' : 'fa-clock text-amber-600'} mt-0.5"></i>
+            <div class="flex-1">
+              <p class="font-bold">${st.text}</p>
+              <span class="text-[10px] font-semibold text-stone-500">${st.time}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const driverCard = document.getElementById('routeDriverCard');
+      if (driverCard) {
+        const waMsg = encodeURIComponent(`Hola ${s.driver}, consulto el estado del envío ${s.id} (${s.cargo}) en PAPA CUTERVO.`);
+        driverCard.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-[10px] font-black text-stone-500 uppercase">Unidad • Placa ${s.plate}</p>
+            <p class="text-xs font-black text-stone-900 truncate">${s.driver}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="https://wa.me/51${s.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+               class="w-9 h-9 rounded-xl bg-[#1E8E3E] text-white flex items-center justify-center shadow-xs">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="tel:+51${s.phone}"
+               class="w-9 h-9 rounded-xl bg-campo text-white flex items-center justify-center shadow-xs">
+              <i class="fa-solid fa-phone text-xs"></i>
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    function advanceShipmentSimulation() {
+      const select = document.getElementById('shipmentSelect');
+      const idx = parseInt(select.value, 10) || 0;
+      const s = ACTIVE_SHIPMENTS[idx];
+      if (!s) return;
+
+      if (s.progress < 100) {
+        s.progress = Math.min(100, s.progress + 20);
+        const remainingMins = Math.max(0, Math.round((100 - s.progress) * 0.65));
+        s.eta = `${remainingMins} min`;
+        if (s.progress >= 100) {
+          s.steps[s.steps.length - 1].done = true;
+          s.steps[s.steps.length - 1].text = `Entregado conforme en ${s.destination}`;
+        }
+      } else {
+        s.progress = 35;
+        s.eta = '42 min';
+        s.steps[s.steps.length - 1].done = false;
+      }
+      renderShipmentTracking();
+      showToast('Posición satelital del envío actualizada');
+    }
+
+    const PEST_DIAGNOSES = {
+      rancha: {
+        title: 'Rancha / Tizón Tardío (Phytophthora infestans)',
+        risk: 'Riesgo Alto en Época de Lluvias',
+        badgeClass: 'bg-red-100 text-red-800',
+        advice: 'Realiza el corte de follaje (chapeo) 10 días antes de cosechar para evitar que las esporas bajen al tubérculo. Asegura buen drenaje en los surcos y selecciona las papas sanas para venta inmediata.'
+      },
+      gorgojo: {
+        title: 'Gorgojo de los Andes (Premnotrypes spp.)',
+        risk: 'Riesgo Moderado - Daño en Tubérculo',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        advice: 'Adelanta la cosecha en las parcelas afectadas, realiza aporque alto en próximas campañas y separa los tubérculos perforados para evitar castigo en el precio por saco.'
+      },
+      polilla: {
+        title: 'Polilla de la Papa (Phthorimaea operculella)',
+        risk: 'Riesgo Moderado en Suelos Secos',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        advice: 'Cosecha de inmediato sin dejar papas expuestas al sol en la chacra. Almacena en sacos limpios y ventilados lejos de rastrojos.'
+      },
+      sano: {
+        title: 'Cultivo Sano • Óptimo para Cosecha',
+        risk: 'Sin Plagas Detectadas (Calidad Primera)',
+        badgeClass: 'bg-campo-soft text-campo',
+        advice: 'Tu cultivo presenta follaje y tubérculos sanos. Puedes cosechar y publicar tu lote en el Catálogo de PAPA CUTERVO al mejor precio de mercado.'
+      }
+    };
+
+    function handlePestPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const preview = document.getElementById('pestPhotoPreview');
+        if (preview) {
+          preview.innerHTML = `<img src="${e.target.result}" alt="Foto de cultivo" class="w-full h-full object-cover" />`;
+        }
+        analyzePestCondition(true);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function analyzePestCondition(notify = false) {
+      const select = document.getElementById('pestSymptomSelect');
+      const card = document.getElementById('pestResultCard');
+      if (!select || !card) return;
+
+      const info = PEST_DIAGNOSES[select.value] || PEST_DIAGNOSES.rancha;
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-black uppercase px-3 py-1 rounded-full ${info.badgeClass}">
+            ${info.risk}
+          </span>
+          <span class="text-[11px] font-bold text-stone-400">IA Agrícola</span>
+        </div>
+        <h3 class="text-lg font-black text-stone-900">${info.title}</h3>
+        <p class="text-xs font-semibold text-stone-700 leading-relaxed bg-crema p-3.5 rounded-2xl border border-crema-border">
+          <i class="fa-solid fa-seedling text-campo mr-1.5"></i> ${info.advice}
+        </p>
+        <button onclick="navigateTo('voice')" class="w-full bg-campo hover:bg-campo-dark text-white font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-bullhorn text-dorado"></i>
+          <span>Publicar Cosecha Seleccionada en Catálogo</span>
+        </button>
+      `;
+
+      if (notify) {
+        showToast('Diagnóstico preventivo actualizado');
+      }
+    }
+
+    /**
+     * CONTROL DE MODALES GLOBALES
+     */
+    function showModal() {
+      const modal = document.getElementById('actionModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('actionModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePhotoPreview();
+      updateRecordsBadge();
+      calculateNetProfit();
+      renderShippingContacts();
+      analyzePestCondition(false);
+    });
+  </script>
+</body>
+</html>
